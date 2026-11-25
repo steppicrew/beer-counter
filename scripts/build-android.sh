@@ -15,12 +15,17 @@ ROOT="$PWD"
 TARGET="${1:-bundle}"
 
 # --- toolchain -------------------------------------------------------------
+# .env sets ANDROID_HOME, JAVA_HOME and PATH (see .env.example).
+if [ -f .env ]; then
+  set -a; . ./.env; set +a
+fi
+
 if command -v fnm >/dev/null 2>&1; then
   eval "$(fnm env)"
   fnm use 22 >/dev/null 2>&1 || true
 fi
 
-# Gradle 8.13 / AGP 8.13 do not support JDK 25+; prefer an installed JDK 21.
+# Gradle 9.6 / AGP 9.5 do not support JDK 25+; prefer an installed JDK 21.
 if [ -z "${JAVA_HOME:-}" ] || ! "$JAVA_HOME/bin/java" -version 2>&1 | grep -qE '"(17|21)'; then
   for candidate in /usr/lib/jvm/java-21-openjdk /usr/lib/jvm/java-17-openjdk; do
     if [ -x "$candidate/bin/java" ]; then
@@ -91,10 +96,12 @@ for artefact in \
   android/app/build/outputs/apk/release/*.apk \
   android/app/build/outputs/apk/debug/*.apk
 do
-  base="$(basename "$artefact")"
-  case "$base" in
-    *.aab) dest="$ROOT/build-output/beer-counter-${VERSION}.aab" ;;
-    *)     dest="$ROOT/build-output/${base}" ;;
+  # AGP 9 has no per-variant outputFileName any more, so the artefacts are
+  # named here: beer-counter-<variant>-<version>.apk, beer-counter-<version>.aab.
+  case "$artefact" in
+    *.aab)          dest="$ROOT/build-output/beer-counter-${VERSION}.aab" ;;
+    */release/*.apk) dest="$ROOT/build-output/beer-counter-release-${VERSION}.apk" ;;
+    */debug/*.apk)   dest="$ROOT/build-output/beer-counter-debug-${VERSION}.apk" ;;
   esac
   cp "$artefact" "$dest"
   echo "  → ${dest#"$ROOT"/}  ($(du -h "$dest" | cut -f1))"

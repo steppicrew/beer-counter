@@ -15,8 +15,10 @@ dependencies: use `yarn node …`. Scripts under `/tmp` can't resolve either —
 PnP only applies inside the project, so put throwaway scripts in the repo root
 and delete them after.
 
-Gradle 8.13 / AGP 8.13 **reject JDK 25**, which is the system default.
-`build-android.sh` selects JDK 21 itself.
+Gradle 9.6 / AGP 9.5 **reject JDK 25**, which is the system default.
+`.env` sets `JAVA_HOME` (JDK 21) and `ANDROID_HOME` (`~/Android/SDK`, not the
+old root-owned `/opt/android-sdk`); `build-android.sh` sources it. For a bare
+`./gradlew`, `set -a; . ./.env; set +a` first.
 
 `magick`, `qrencode` and `zbarimg` are used by the asset scripts. Noto Sans CJK
 lives in `~/.local/share/fonts` — without it the ja/zh feature graphics render
@@ -45,13 +47,16 @@ hand-kept port of that repo's `tools/vec/barman.js`.
 
 ## Conventions that bite
 
-**Target SDK.** The app targets API 37, which needs **AGP 8.13 + Gradle 8.13**.
+**Target SDK.** The app targets API 37 on **AGP 9.5 + Gradle 9.6** (8.13 is the floor).
 The SDK installs that platform as `platforms/android-37.0` (the `sdk_full`
 extension naming): older AGP resolves neither `android-37` nor the literal
 `"android-37.0"` and fails configuration outright, which reads as a missing SDK
 but is a plugin limit. This is unrelated to Capacitor, which stays on 7 — a
 Capacitor 8 bump is *not* a prerequisite and drags in a Kotlin stdlib
 duplicate-class clash via Cordova 14.
+
+**AGP 9** has no `applicationVariants`, so the APK is no longer renamed in
+Gradle: `build-android.sh` names the copies in `build-output/`.
 
 **Versioning.** `package.json` owns both `version` and `androidVersionCode`;
 Gradle reads them, so web and native cannot drift. `versionCode` only ever

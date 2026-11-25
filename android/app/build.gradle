@@ -67,15 +67,6 @@ android {
         sourceCompatibility JavaVersion.VERSION_21
         targetCompatibility JavaVersion.VERSION_21
     }
-
-    // Reproducible-ish output name so the deploy script can find the artefact.
-    applicationVariants.all { variant ->
-        variant.outputs.all { output ->
-            if (output.outputFileName?.endsWith('.apk')) {
-                output.outputFileName = "beer-counter-${variant.name}-${appVersionName}.apk"
-            }
-        }
-    }
 }
 
 repositories {
