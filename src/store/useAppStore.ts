@@ -13,6 +13,7 @@ import type {
 import { ME, PERSON_COLOURS } from '../lib/types';
 import { DEFAULT_BEVERAGES } from '../lib/defaults';
 import { archiveRound } from '../lib/stats';
+import { drinksOf, newEvent, sortedTally } from '../lib/drinkEvents';
 import type { TipProductId } from '../lib/tips';
 import { guardedStorage, storeLoaded } from './storage';
 
@@ -246,7 +247,10 @@ export const useAppStore = create<AppState>()(
             const who = person ?? state.activePerson;
             const current = talliesOf(state, who)[id] ?? emptyTally;
             return {
-              tallies: withTally(state.tallies, who, id, { times: [...current.times, Date.now()] }),
+              tallies: withTally(state.tallies, who, id, {
+                times: [...current.times, Date.now()],
+                events: [...drinksOf(id, current).map((d) => d.event), newEvent()],
+              }),
               // The launcher's menu offers *my* habits; Hans's beers must not
               // push my coffee off it.
               ...(who === ME ? { usage: { ...state.usage, [id]: (state.usage[id] ?? 0) + 1 } } : {}),
@@ -260,7 +264,10 @@ export const useAppStore = create<AppState>()(
             for (const who of people) {
               if (!state.table.includes(who)) continue;
               const current = talliesOf({ tallies }, who)[id] ?? emptyTally;
-              tallies = withTally(tallies, who, id, { times: [...current.times, at] });
+              tallies = withTally(tallies, who, id, {
+                times: [...current.times, at],
+                events: [...drinksOf(id, current).map((d) => d.event), newEvent()],
+              });
             }
             return {
               tallies,
@@ -278,9 +285,12 @@ export const useAppStore = create<AppState>()(
             const current = talliesOf(state, who)[id] ?? emptyTally;
             const when = Math.min(at, Date.now());
             return {
-              tallies: withTally(state.tallies, who, id, {
-                times: [...current.times, when].sort((a, b) => a - b),
-              }),
+              tallies: withTally(
+                state.tallies,
+                who,
+                id,
+                sortedTally([...drinksOf(id, current), { at: when, event: newEvent() }]),
+              ),
             };
           }),
 
@@ -289,10 +299,11 @@ export const useAppStore = create<AppState>()(
             const current = talliesOf(state, person)[id];
             const index = current?.times.indexOf(from) ?? -1;
             if (!current || index === -1) return state;
-            const times = [...current.times];
-            times[index] = Math.min(to, Date.now());
-            times.sort((a, b) => a - b);
-            return { tallies: withTally(state.tallies, person, id, { times }) };
+            // A moved drink is the same drink at another time: it keeps its id.
+            const drinks = drinksOf(id, current).map((d, i) =>
+              i === index ? { at: Math.min(to, Date.now()), event: { ...d.event, rev: d.event.rev + 1 } } : d,
+            );
+            return { tallies: withTally(state.tallies, person, id, sortedTally(drinks)) };
           }),
 
         decrement: (id) =>
@@ -304,7 +315,10 @@ export const useAppStore = create<AppState>()(
             // accidental tap-then-undo restores the previous drink's time
             // rather than losing it.
             return {
-              tallies: withTally(state.tallies, who, id, { times: current.times.slice(0, -1) }),
+              tallies: withTally(state.tallies, who, id, {
+                times: current.times.slice(0, -1),
+                events: drinksOf(id, current).slice(0, -1).map((d) => d.event),
+              }),
             };
           }),
 

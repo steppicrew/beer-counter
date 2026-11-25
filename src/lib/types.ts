@@ -37,6 +37,17 @@ export interface Beverage {
  */
 export interface Tally {
   times: number[];
+  /**
+   * Who each drink is to other apps (ADX), in step with `times`. Missing on
+   * tallies from before ids were stored; see `src/lib/drinkEvents.ts`.
+   */
+  events?: DrinkEvent[];
+}
+
+/** A counted drink's lasting id and how often it has changed since. */
+export interface DrinkEvent {
+  id: string;
+  rev: number;
 }
 
 /** Number of drinks counted. */

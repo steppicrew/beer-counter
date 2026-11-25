@@ -66,6 +66,8 @@ android {
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_21
         targetCompatibility JavaVersion.VERSION_21
+        // ADX uses java.time, which needs desugaring below API 26.
+        coreLibraryDesugaringEnabled true
     }
 }
 
@@ -88,6 +90,9 @@ dependencies {
         exclude group: 'com.google.android.datatransport'
         exclude group: 'com.google.firebase'
     }
+    // Sends the owner's drinks to other apps on the device (src/lib/adx.ts).
+    implementation 'de.steppicrew.adx:adx-sender'
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"

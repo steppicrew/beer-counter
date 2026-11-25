@@ -6,6 +6,7 @@ import android.os.Bundle;
 
 import com.getcapacitor.BridgeActivity;
 
+import de.steppicrew.beercounter.adx.AdxPlugin;
 import de.steppicrew.beercounter.datafile.DataFilePlugin;
 import de.steppicrew.beercounter.shortcuts.ShortcutsPlugin;
 import de.steppicrew.beercounter.statemirror.StateMirrorPlugin;
@@ -22,6 +23,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(SystemBarsPlugin.class);
         registerPlugin(ShortcutsPlugin.class);
         registerPlugin(StateMirrorPlugin.class);
+        registerPlugin(AdxPlugin.class);
         dropReplayedShortcut(savedInstanceState);
         super.onCreate(savedInstanceState);
     }
