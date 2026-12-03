@@ -11,6 +11,8 @@
  * server by hostname alone.
  */
 interface CapacitorGlobal {
+  /** Injected by Capacitor's Android bridge: true when the APK is debuggable. */
+  DEBUG?: boolean;
   isNativePlatform?: () => boolean;
   getPlatform?: () => string;
 }
@@ -24,4 +26,14 @@ export function isNativeApp(): boolean {
   // Older/partial injections still expose the platform name.
   const platform = capacitor?.getPlatform?.();
   return platform === 'android' || platform === 'ios';
+}
+
+/**
+ * True in a debuggable Android build — the "[P]" preview app beside the Play
+ * version. Capacitor sets the flag from the APK itself, so a release build or
+ * the website can never report true.
+ */
+export function isDebugBuild(): boolean {
+  if (typeof window === 'undefined') return false;
+  return (window as { Capacitor?: CapacitorGlobal }).Capacitor?.DEBUG === true && isNativeApp();
 }

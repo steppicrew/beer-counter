@@ -42,6 +42,9 @@ $coin-edge: #a87a12;
 $note-large: #9cc69a;
 $note-round: #8fb6dd;
 $note-edge: #3b3a33;
+// Stripes behind a debug build (the blue "[P]" preview app), so it is never
+// mistaken for the Play install. Same family as the preview icon's blue mat.
+$debug-stripe: #4a7fc1;
 // The heart that rises from the jar after a tip. Its own warm red: not the
 // wine, not the danger colour.
 $heart: #e8566b;

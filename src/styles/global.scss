@@ -24,6 +24,18 @@ body {
   overscroll-behavior-y: none;
 }
 
+// A debug build stripes everything not covered by a tile, a sheet or the bar
+// (see isDebugBuild). Never in a release: the class is set only when the APK
+// is debuggable.
+.debug-build body {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 16px,
+    rgba(vars.$debug-stripe, 0.22) 16px 32px
+  );
+  background-attachment: fixed;
+}
+
 button {
   font: inherit;
   color: inherit;
