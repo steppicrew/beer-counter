@@ -1,6 +1,6 @@
 {
   "$comment": "Privacy policy text per language. `yarn privacy` renders these into public/privacy/. Keep the factual claims in sync with what the app actually does.",
-  "effectiveDate": "2026-09-30",
+  "effectiveDate": "2026-12-03",
   "contactEmail": "google@steppicrew.de",
   "policies": {
     "en": {
@@ -20,6 +20,10 @@
           "The drinks you add, your counts, round history, prices and settings are stored only in your own device's local storage. The Android app is excluded from Google's cloud backup, so they never leave the device on their own. You can export them to a file yourself (Settings → Your data) and import that file on another device; the file goes only where you save or send it. On Android 12 and later, the direct phone-to-phone transfer when setting up a new phone can also copy them — from device to device, not through a server. Uninstalling the app or clearing its storage deletes them permanently; without an export, there is no way for anyone, including the developer, to recover them."
         ],
         [
+          "Sending drinks to other apps",
+          "In the Android app you can connect another app on your phone, such as a diary, under Settings → Send to other apps. It is off until you connect one there and approve it in that app. From then on, each drink you count for yourself — its kind, its name and the time — is handed to that app directly on the device: never through a server, and never your friends’ drinks. What that app does with them is governed by its own privacy policy. You can disconnect at any time, in either app; drinks already sent stay in the other app until you delete them there."
+        ],
+        [
           "No network access",
           "The Android app is built without the INTERNET permission, so it is technically incapable of sending anything anywhere. The web version loads once and then runs entirely offline from its cache."
         ],
@@ -37,7 +41,7 @@
         ],
         [
           "Permissions",
-          "The Android app requests a single permission, Google Play's billing permission (com.android.vending.BILLING), needed only for the optional tips. It has no internet permission."
+          "The Android app requests three permissions: Google Play’s billing permission (com.android.vending.BILLING), needed only for the optional tips, and WAKE_LOCK and RECEIVE_BOOT_COMPLETED, which serve only the sending to other apps: they let drinks waiting for a connected app be delivered in the background and after a restart. It has no internet permission."
         ],
         [
           "Changes",
@@ -66,6 +70,10 @@
           "Die von Ihnen angelegten Getränke, Ihre Zählerstände, der Rundenverlauf, Preise und Einstellungen werden ausschließlich im lokalen Speicher Ihres Geräts abgelegt. Die Android-App ist von der Cloud-Sicherung von Google ausgenommen, die Daten verlassen das Gerät also nicht von selbst. Sie können sie selbst in eine Datei exportieren (Einstellungen → Deine Daten) und diese Datei auf einem anderen Gerät importieren; die Datei gelangt nur dorthin, wo Sie sie speichern oder hinschicken. Ab Android 12 kann auch die direkte Übertragung von Handy zu Handy beim Einrichten eines neuen Geräts sie mitnehmen — von Gerät zu Gerät, nicht über einen Server. Deinstallieren der App oder Löschen des App-Speichers löscht sie endgültig; ohne Export gibt es keine Möglichkeit, sie wiederherzustellen, auch nicht für den Entwickler."
         ],
         [
+          "Getränke an andere Apps senden",
+          "In der Android-App können Sie unter Einstellungen → An andere Apps senden eine andere App auf Ihrem Handy verbinden, etwa ein Tagebuch. Das ist aus, bis Sie dort eine App verbinden und sie in dieser App freigeben. Ab dann wird jedes Getränk, das Sie für sich selbst zählen — seine Art, sein Name und die Uhrzeit —, direkt auf dem Gerät an diese App übergeben: nie über einen Server und nie die Getränke Ihrer Freunde. Was diese App damit tut, regelt deren eigene Datenschutzerklärung. Sie können die Verbindung jederzeit in einer der beiden Apps trennen; bereits gesendete Getränke bleiben in der anderen App, bis Sie sie dort löschen."
+        ],
+        [
           "Kein Netzwerkzugriff",
           "Die Android-App wird ohne die Berechtigung INTERNET gebaut und ist damit technisch außerstande, irgendetwas zu versenden. Die Web-Version lädt einmal und läuft danach vollständig offline aus ihrem Cache."
         ],
@@ -83,7 +91,7 @@
         ],
         [
           "Berechtigungen",
-          "Die Android-App fordert eine einzige Berechtigung an: die Abrechnungsberechtigung von Google Play (com.android.vending.BILLING), nur für das freiwillige Trinkgeld. Eine Internetberechtigung hat sie nicht."
+          "Die Android-App fordert drei Berechtigungen an: die Abrechnungsberechtigung von Google Play (com.android.vending.BILLING), nur für das freiwillige Trinkgeld, sowie WAKE_LOCK und RECEIVE_BOOT_COMPLETED, die nur dem Senden an andere Apps dienen: Sie erlauben, dass Getränke, die auf eine verbundene App warten, im Hintergrund und nach einem Neustart zugestellt werden. Eine Internetberechtigung hat sie nicht."
         ],
         [
           "Änderungen",
@@ -112,6 +120,10 @@
           "Les boissons que vous ajoutez, vos comptes, l'historique des tournées, les prix et les réglages sont stockés uniquement dans le stockage local de votre appareil. L'application Android est exclue de la sauvegarde cloud de Google : ces données ne quittent donc jamais l'appareil d'elles-mêmes. Vous pouvez les exporter vous-même dans un fichier (Réglages → Vos données) et importer ce fichier sur un autre appareil ; le fichier va uniquement là où vous l'enregistrez ou l'envoyez. À partir d'Android 12, le transfert direct d'un téléphone à l'autre lors de la configuration d'un nouvel appareil peut aussi les copier — d'appareil à appareil, sans passer par un serveur. Désinstaller l'application ou effacer son stockage les supprime définitivement ; sans export, personne, pas même le développeur, ne peut les récupérer."
         ],
         [
+          "Envoyer des boissons à d’autres applis",
+          "Dans l’appli Android, vous pouvez connecter une autre appli de votre téléphone, comme un journal, sous Paramètres → Envoyer à d’autres applis. C’est désactivé tant que vous n’y connectez pas une appli et ne l’approuvez pas dans celle-ci. Ensuite, chaque boisson que vous comptez pour vous-même — son type, son nom et l’heure — est transmise à cette appli directement sur l’appareil : jamais via un serveur, et jamais les boissons de vos amis. Ce que cette appli en fait relève de sa propre politique de confidentialité. Vous pouvez déconnecter à tout moment, dans l’une ou l’autre appli ; les boissons déjà envoyées restent dans l’autre appli jusqu’à ce que vous les y supprimiez."
+        ],
+        [
           "Aucun accès réseau",
           "L'application Android est compilée sans la permission INTERNET : elle est donc techniquement incapable d'envoyer quoi que ce soit. La version web se charge une fois puis fonctionne entièrement hors ligne depuis son cache."
         ],
@@ -129,7 +141,7 @@
         ],
         [
           "Autorisations",
-          "L'application Android demande une seule autorisation, celle de facturation de Google Play (com.android.vending.BILLING), nécessaire uniquement pour les pourboires facultatifs. Elle n'a pas d'autorisation d'accès à Internet."
+          "L’appli Android demande trois autorisations : l’autorisation de facturation de Google Play (com.android.vending.BILLING), nécessaire uniquement pour les pourboires facultatifs, ainsi que WAKE_LOCK et RECEIVE_BOOT_COMPLETED, qui servent uniquement à l’envoi vers d’autres applis : elles permettent de livrer en arrière-plan et après un redémarrage les boissons en attente d’une appli connectée. Elle n’a pas d’autorisation Internet."
         ],
         [
           "Modifications",
@@ -158,6 +170,10 @@
           "Las bebidas que añades, tus cuentas, el historial de rondas, los precios y los ajustes se guardan solo en el almacenamiento local de tu dispositivo. La aplicación de Android está excluida de la copia de seguridad en la nube de Google, así que esos datos nunca salen del dispositivo por sí solos. Puedes exportarlos tú mismo a un archivo (Ajustes → Tus datos) e importar ese archivo en otro dispositivo; el archivo solo va adonde tú lo guardes o lo envíes. A partir de Android 12, la transferencia directa de móvil a móvil al configurar un teléfono nuevo también puede copiarlos, de dispositivo a dispositivo y sin pasar por un servidor. Desinstalar la aplicación o borrar su almacenamiento los elimina para siempre; sin una exportación, nadie, ni siquiera el desarrollador, puede recuperarlos."
         ],
         [
+          "Enviar bebidas a otras apps",
+          "En la app de Android puedes conectar otra app de tu móvil, como un diario, en Ajustes → Enviar a otras apps. Está desactivado hasta que conectes una allí y la apruebes en esa app. A partir de entonces, cada bebida que cuentas para ti —su tipo, su nombre y la hora— se entrega a esa app directamente en el dispositivo: nunca a través de un servidor y nunca las bebidas de tus amigos. Lo que esa app haga con ellas se rige por su propia política de privacidad. Puedes desconectarla en cualquier momento, en cualquiera de las dos apps; las bebidas ya enviadas permanecen en la otra app hasta que las borres allí."
+        ],
+        [
           "Sin acceso a la red",
           "La aplicación de Android se compila sin el permiso INTERNET, por lo que es técnicamente incapaz de enviar nada a ninguna parte. La versión web se carga una vez y luego funciona totalmente sin conexión desde su caché."
         ],
@@ -175,7 +191,7 @@
         ],
         [
           "Permisos",
-          "La aplicación de Android solicita un único permiso, el de facturación de Google Play (com.android.vending.BILLING), necesario solo para las propinas opcionales. No tiene permiso de acceso a Internet."
+          "La app de Android solicita tres permisos: el permiso de facturación de Google Play (com.android.vending.BILLING), necesario solo para las propinas opcionales, y WAKE_LOCK y RECEIVE_BOOT_COMPLETED, que sirven solo para el envío a otras apps: permiten entregar en segundo plano y tras un reinicio las bebidas que esperan a una app conectada. No tiene permiso de internet."
         ],
         [
           "Cambios",
@@ -204,6 +220,10 @@
           "Le bevande che aggiungi, i tuoi conteggi, lo storico dei giri, i prezzi e le impostazioni sono salvati solo nella memoria locale del tuo dispositivo. L'app Android è esclusa dal backup cloud di Google, quindi questi dati non lasciano mai il dispositivo da soli. Puoi esportarli tu stesso in un file (Impostazioni → I tuoi dati) e importare quel file su un altro dispositivo; il file va solo dove lo salvi o lo invii. Da Android 12 in poi, anche il trasferimento diretto da telefono a telefono durante la configurazione di un nuovo dispositivo può copiarli, da dispositivo a dispositivo e senza passare da un server. Disinstallare l'app o cancellarne la memoria li elimina definitivamente; senza un'esportazione nessuno, nemmeno lo sviluppatore, può recuperarli."
         ],
         [
+          "Inviare bevande ad altre app",
+          "Nell’app Android puoi collegare un’altra app del tuo telefono, come un diario, in Impostazioni → Invia ad altre app. È disattivato finché non colleghi lì un’app e non la approvi in quell’app. Da quel momento ogni bevanda che conti per te — il tipo, il nome e l’ora — viene consegnata a quell’app direttamente sul dispositivo: mai tramite un server e mai le bevande dei tuoi amici. Ciò che quell’app ne fa è regolato dalla sua informativa sulla privacy. Puoi scollegarla in qualsiasi momento, in una delle due app; le bevande già inviate restano nell’altra app finché non le elimini lì."
+        ],
+        [
           "Nessun accesso alla rete",
           "L'app Android è compilata senza il permesso INTERNET, quindi è tecnicamente incapace di inviare alcunché. La versione web si carica una volta e poi funziona interamente offline dalla sua cache."
         ],
@@ -221,7 +241,7 @@
         ],
         [
           "Autorizzazioni",
-          "L'app Android richiede un'unica autorizzazione, quella di fatturazione di Google Play (com.android.vending.BILLING), necessaria solo per le mance facoltative. Non ha l'autorizzazione di accesso a Internet."
+          "L’app Android richiede tre autorizzazioni: l’autorizzazione di fatturazione di Google Play (com.android.vending.BILLING), necessaria solo per le mance facoltative, e WAKE_LOCK e RECEIVE_BOOT_COMPLETED, che servono solo all’invio ad altre app: permettono di consegnare in background e dopo un riavvio le bevande in attesa di un’app collegata. Non ha l’autorizzazione Internet."
         ],
         [
           "Modifiche",
@@ -250,6 +270,10 @@
           "De drankjes die je toevoegt, je tellingen, de rondegeschiedenis, prijzen en instellingen worden alleen in de lokale opslag van je eigen apparaat bewaard. De Android-app is uitgesloten van de cloudback-up van Google, dus ze verlaten het apparaat nooit vanzelf. Je kunt ze zelf naar een bestand exporteren (Instellingen → Je gegevens) en dat bestand op een ander apparaat importeren; het bestand gaat alleen naar de plek waar je het opslaat of naartoe stuurt. Vanaf Android 12 kan ook de directe overdracht van telefoon naar telefoon bij het instellen van een nieuw toestel ze meenemen — van apparaat naar apparaat, niet via een server. De app verwijderen of de opslag wissen verwijdert ze definitief; zonder export kan niemand ze herstellen, ook de ontwikkelaar niet."
         ],
         [
+          "Drankjes naar andere apps sturen",
+          "In de Android-app kun je onder Instellingen → Naar andere apps sturen een andere app op je telefoon koppelen, zoals een dagboek. Dit staat uit tot je daar een app koppelt en die in die app goedkeurt. Vanaf dan wordt elk drankje dat je voor jezelf telt — de soort, de naam en het tijdstip — rechtstreeks op het apparaat aan die app doorgegeven: nooit via een server en nooit de drankjes van je vrienden. Wat die app ermee doet, valt onder haar eigen privacybeleid. Je kunt op elk moment ontkoppelen, in een van beide apps; al verstuurde drankjes blijven in de andere app tot je ze daar verwijdert."
+        ],
+        [
           "Geen netwerktoegang",
           "De Android-app wordt gebouwd zonder de INTERNET-toestemming en is daardoor technisch niet in staat iets te versturen. De webversie laadt één keer en draait daarna volledig offline vanuit de cache."
         ],
@@ -267,7 +291,7 @@
         ],
         [
           "Toestemmingen",
-          "De Android-app vraagt één toestemming, de factureringstoestemming van Google Play (com.android.vending.BILLING), alleen nodig voor de optionele fooi. Hij heeft geen internettoestemming."
+          "De Android-app vraagt drie machtigingen: de factureringsmachtiging van Google Play (com.android.vending.BILLING), alleen nodig voor de vrijwillige fooi, en WAKE_LOCK en RECEIVE_BOOT_COMPLETED, die alleen dienen voor het sturen naar andere apps: ze laten drankjes die op een gekoppelde app wachten op de achtergrond en na een herstart afleveren. Een internetmachtiging heeft de app niet."
         ],
         [
           "Wijzigingen",
@@ -296,6 +320,10 @@
           "Dodane napoje, liczniki, historia kolejek, ceny i ustawienia są przechowywane wyłącznie w pamięci lokalnej Twojego urządzenia. Aplikacja na Androida jest wyłączona z kopii zapasowej Google w chmurze, więc dane nigdy same nie opuszczają urządzenia. Możesz je samodzielnie wyeksportować do pliku (Ustawienia → Twoje dane) i zaimportować ten plik na innym urządzeniu; plik trafia tylko tam, gdzie go zapiszesz lub wyślesz. Od Androida 12 również bezpośrednie przenoszenie danych z telefonu na telefon podczas konfiguracji nowego urządzenia może je skopiować — z urządzenia na urządzenie, nie przez serwer. Odinstalowanie aplikacji lub wyczyszczenie jej pamięci usuwa je na zawsze; bez eksportu nikt, także deweloper, nie może ich odzyskać."
         ],
         [
+          "Wysyłanie napojów do innych aplikacji",
+          "W aplikacji na Androida możesz połączyć inną aplikację na telefonie, na przykład dziennik, w Ustawienia → Wysyłaj do innych aplikacji. Jest to wyłączone, dopóki nie połączysz tam aplikacji i nie zatwierdzisz jej w tej aplikacji. Od tej chwili każdy napój, który liczysz dla siebie — jego rodzaj, nazwa i godzina — jest przekazywany tej aplikacji bezpośrednio na urządzeniu: nigdy przez serwer i nigdy napoje twoich znajomych. To, co ta aplikacja z nimi robi, podlega jej własnej polityce prywatności. Możesz rozłączyć w dowolnej chwili, w każdej z obu aplikacji; wysłane już napoje pozostają w drugiej aplikacji, dopóki ich tam nie usuniesz."
+        ],
+        [
           "Brak dostępu do sieci",
           "Aplikacja na Androida jest budowana bez uprawnienia INTERNET, więc technicznie nie jest w stanie niczego wysłać. Wersja webowa ładuje się raz, a potem działa całkowicie offline z pamięci podręcznej."
         ],
@@ -313,7 +341,7 @@
         ],
         [
           "Uprawnienia",
-          "Aplikacja na Androida żąda jednego uprawnienia — uprawnienia płatności Google Play (com.android.vending.BILLING), potrzebnego tylko do dobrowolnych napiwków. Nie ma uprawnienia do internetu."
+          "Aplikacja na Androida prosi o trzy uprawnienia: uprawnienie rozliczeniowe Google Play (com.android.vending.BILLING), potrzebne wyłącznie do dobrowolnych napiwków, oraz WAKE_LOCK i RECEIVE_BOOT_COMPLETED, które służą wyłącznie wysyłaniu do innych aplikacji: pozwalają dostarczyć w tle i po ponownym uruchomieniu napoje czekające na połączoną aplikację. Nie ma uprawnienia do internetu."
         ],
         [
           "Zmiany",
@@ -342,6 +370,10 @@
           "As bebidas que adiciona, as suas contagens, o histórico de rodadas, os preços e as definições são guardados apenas no armazenamento local do seu dispositivo. A aplicação Android está excluída da cópia de segurança na nuvem da Google, por isso esses dados nunca saem do dispositivo por si. Pode exportá-los para um ficheiro (Definições → Os teus dados) e importar esse ficheiro noutro dispositivo; o ficheiro só vai para onde o guardar ou enviar. A partir do Android 12, a transferência direta de telemóvel para telemóvel ao configurar um novo aparelho também os pode copiar — de dispositivo para dispositivo, sem passar por um servidor. Desinstalar a aplicação ou limpar o seu armazenamento apaga-os definitivamente; sem uma exportação, ninguém, nem o programador, os pode recuperar."
         ],
         [
+          "Enviar bebidas para outras apps",
+          "Na app Android podes ligar outra app do teu telemóvel, como um diário, em Definições → Enviar para outras apps. Está desligado até ligares lá uma app e a aprovares nessa app. A partir daí, cada bebida que contas para ti — o tipo, o nome e a hora — é entregue a essa app diretamente no dispositivo: nunca através de um servidor e nunca as bebidas dos teus amigos. O que essa app faz com elas rege-se pela sua própria política de privacidade. Podes desligar a qualquer momento, em qualquer das duas apps; as bebidas já enviadas ficam na outra app até as apagares lá."
+        ],
+        [
           "Sem acesso à rede",
           "A aplicação Android é compilada sem a permissão INTERNET, pelo que é tecnicamente incapaz de enviar o que quer que seja. A versão web carrega uma vez e depois funciona totalmente offline a partir da sua cache."
         ],
@@ -359,7 +391,7 @@
         ],
         [
           "Permissões",
-          "A aplicação Android pede uma única permissão, a de faturação do Google Play (com.android.vending.BILLING), necessária apenas para as gorjetas opcionais. Não tem permissão de acesso à Internet."
+          "A app Android pede três permissões: a permissão de faturação do Google Play (com.android.vending.BILLING), necessária apenas para as gorjetas opcionais, e WAKE_LOCK e RECEIVE_BOOT_COMPLETED, que servem apenas o envio para outras apps: permitem entregar em segundo plano e após um reinício as bebidas à espera de uma app ligada. Não tem permissão de internet."
         ],
         [
           "Alterações",
@@ -388,6 +420,10 @@
           "Přidané nápoje, vaše počty, historie kol, ceny a nastavení se ukládají výhradně do místního úložiště vašeho zařízení. Aplikace pro Android je vyřazena z cloudového zálohování Googlu, takže data zařízení sama nikdy neopustí. Můžete je sami exportovat do souboru (Nastavení → Tvoje data) a tento soubor importovat v jiném zařízení; soubor se dostane jen tam, kam ho uložíte nebo pošlete. Od Androidu 12 je může přenést i přímý přenos z telefonu do telefonu při nastavování nového zařízení — ze zařízení do zařízení, ne přes server. Odinstalováním aplikace nebo vymazáním jejího úložiště se nenávratně smažou; bez exportu je nikdo, ani vývojář, nemůže obnovit."
         ],
         [
+          "Posílání nápojů do jiných aplikací",
+          "V aplikaci pro Android můžete v Nastavení → Posílat do jiných aplikací připojit jinou aplikaci v telefonu, například deník. Je to vypnuté, dokud tam aplikaci nepřipojíte a neschválíte ji v ní. Od té chvíle se každý nápoj, který počítáte pro sebe — jeho druh, název a čas — předá této aplikaci přímo v zařízení: nikdy přes server a nikdy nápoje vašich přátel. Co s nimi tato aplikace dělá, se řídí jejími vlastními zásadami ochrany osobních údajů. Odpojit ji můžete kdykoli v kterékoli z obou aplikací; již odeslané nápoje zůstanou v druhé aplikaci, dokud je tam nesmažete."
+        ],
+        [
           "Žádný přístup k síti",
           "Aplikace pro Android se sestavuje bez oprávnění INTERNET, takže technicky není schopna cokoli odeslat. Webová verze se načte jednou a poté běží zcela offline z mezipaměti."
         ],
@@ -405,7 +441,7 @@
         ],
         [
           "Oprávnění",
-          "Aplikace pro Android vyžaduje jediné oprávnění, platební oprávnění Google Play (com.android.vending.BILLING), potřebné jen pro dobrovolné spropitné. Oprávnění k internetu nemá."
+          "Aplikace pro Android žádá o tři oprávnění: fakturační oprávnění Google Play (com.android.vending.BILLING), potřebné jen pro dobrovolné spropitné, a WAKE_LOCK a RECEIVE_BOOT_COMPLETED, která slouží jen k posílání do jiných aplikací: umožňují doručit na pozadí a po restartu nápoje čekající na připojenou aplikaci. Oprávnění k internetu nemá."
         ],
         [
           "Změny",
@@ -434,6 +470,10 @@
           "Nápoje, ktoré pridáte, vaše počty, história kôl, ceny a nastavenia sa ukladajú iba v miestnom úložisku vášho zariadenia. Aplikácia pre Android je vylúčená z cloudovej zálohy Google, takže zariadenie samy nikdy neopustia. Môžete ich sami exportovať do súboru (Nastavenia → Vaše údaje) a tento súbor importovať v inom zariadení; súbor ide len tam, kam ho uložíte alebo pošlete. V systéme Android 12 a novšom ich môže skopírovať aj priamy prenos z telefónu do telefónu pri nastavovaní nového telefónu — zo zariadenia do zariadenia, nie cez server. Odinštalovanie aplikácie alebo vymazanie jej úložiska ich natrvalo odstráni; bez exportu ich nikto, ani vývojár, nedokáže obnoviť."
         ],
         [
+          "Posielanie nápojov do iných aplikácií",
+          "V aplikácii pre Android môžete v Nastavenia → Posielať do iných aplikácií pripojiť inú aplikáciu v telefóne, napríklad denník. Je to vypnuté, kým tam aplikáciu nepripojíte a neschválite ju v nej. Odvtedy sa každý nápoj, ktorý počítate pre seba — jeho druh, názov a čas — odovzdá tejto aplikácii priamo v zariadení: nikdy cez server a nikdy nie nápoje vašich priateľov. Čo s nimi táto aplikácia robí, sa riadi jej vlastnými zásadami ochrany súkromia. Odpojiť ju môžete kedykoľvek v ktorejkoľvek z oboch aplikácií; už odoslané nápoje zostanú v druhej aplikácii, kým ich tam nevymažete."
+        ],
+        [
           "Žiadny prístup k sieti",
           "Aplikácia pre Android je zostavená bez oprávnenia INTERNET, takže technicky nedokáže nič nikam odoslať. Webová verzia sa načíta raz a potom beží úplne offline zo svojej vyrovnávacej pamäte."
         ],
@@ -451,7 +491,7 @@
         ],
         [
           "Oprávnenia",
-          "Aplikácia pre Android žiada jediné oprávnenie, fakturačné oprávnenie Google Play (com.android.vending.BILLING), potrebné iba na dobrovoľné prepitné. Nemá oprávnenie na internet."
+          "Aplikácia pre Android žiada o tri povolenia: fakturačné povolenie Google Play (com.android.vending.BILLING), potrebné len na dobrovoľné prepitné, a WAKE_LOCK a RECEIVE_BOOT_COMPLETED, ktoré slúžia len na posielanie do iných aplikácií: umožňujú doručiť na pozadí a po reštarte nápoje čakajúce na pripojenú aplikáciu. Povolenie na internet nemá."
         ],
         [
           "Zmeny",
@@ -480,6 +520,10 @@
           "De drikkevarer, du tilføjer, dine tællinger, historikken over omgange, priser og indstillinger gemmes kun i din egen enheds lokale lager. Android-appen er undtaget fra Googles cloud-backup, så de forlader aldrig enheden af sig selv. Du kan selv eksportere dem til en fil (Indstillinger → Dine data) og importere filen på en anden enhed; filen havner kun dér, hvor du gemmer eller sender den. Fra Android 12 kan den direkte overførsel fra telefon til telefon, når en ny telefon sættes op, også kopiere dem — fra enhed til enhed, ikke via en server. Afinstallation af appen eller sletning af dens lager sletter dem permanent; uden en eksport kan ingen, heller ikke udvikleren, gendanne dem."
         ],
         [
+          "Send drikke til andre apps",
+          "I Android-appen kan du under Indstillinger → Send til andre apps forbinde en anden app på din telefon, for eksempel en dagbog. Det er slået fra, indtil du forbinder en app der og godkender den i den app. Derefter overgives hver drik, du tæller for dig selv — dens art, navn og tidspunkt — direkte på enheden til den app: aldrig via en server og aldrig dine venners drikke. Hvad den app gør med dem, er underlagt dens egen privatlivspolitik. Du kan afbryde når som helst i en af de to apps; drikke, der allerede er sendt, bliver i den anden app, indtil du sletter dem dér."
+        ],
+        [
           "Ingen netværksadgang",
           "Android-appen bygges uden INTERNET-tilladelsen og er derfor teknisk ude af stand til at sende noget som helst. Webversionen indlæses én gang og kører derefter helt offline fra sin cache."
         ],
@@ -497,7 +541,7 @@
         ],
         [
           "Tilladelser",
-          "Android-appen anmoder om én enkelt tilladelse, Google Plays betalingstilladelse (com.android.vending.BILLING), som kun bruges til de frivillige drikkepenge. Den har ingen internettilladelse."
+          "Android-appen beder om tre tilladelser: Google Plays betalingstilladelse (com.android.vending.BILLING), som kun bruges til de frivillige drikkepenge, samt WAKE_LOCK og RECEIVE_BOOT_COMPLETED, som kun tjener afsendelsen til andre apps: de lader drikke, der venter på en forbundet app, blive leveret i baggrunden og efter en genstart. Den har ingen internettilladelse."
         ],
         [
           "Ændringer",
@@ -526,6 +570,10 @@
           "De drycker du lägger till, dina räkningar, rundhistoriken, priser och inställningar lagras bara i enhetens egen lokala lagring. Android-appen är undantagen från Googles molnsäkerhetskopiering, så uppgifterna lämnar aldrig enheten av sig själva. Du kan själv exportera dem till en fil (Inställningar → Dina data) och importera filen på en annan enhet; filen hamnar bara där du sparar eller skickar den. Från Android 12 kan även den direkta överföringen från telefon till telefon när en ny telefon konfigureras kopiera dem — från enhet till enhet, inte via en server. Att avinstallera appen eller rensa dess lagring raderar dem permanent; utan en export kan ingen, inte ens utvecklaren, återställa dem."
         ],
         [
+          "Skicka drycker till andra appar",
+          "I Android-appen kan du under Inställningar → Skicka till andra appar ansluta en annan app på telefonen, till exempel en dagbok. Det är avstängt tills du ansluter en app där och godkänner den i den appen. Därefter lämnas varje dryck du räknar för dig själv — dess sort, namn och tid — direkt på enheten över till den appen: aldrig via en server och aldrig dina vänners drycker. Vad den appen gör med dem styrs av dess egen integritetspolicy. Du kan koppla från när som helst, i någon av apparna; drycker som redan skickats ligger kvar i den andra appen tills du tar bort dem där."
+        ],
+        [
           "Ingen nätverksåtkomst",
           "Android-appen byggs utan behörigheten INTERNET och är därför tekniskt oförmögen att skicka något. Webbversionen laddas en gång och körs sedan helt offline från sin cache."
         ],
@@ -543,7 +591,7 @@
         ],
         [
           "Behörigheter",
-          "Android-appen begär en enda behörighet, Google Plays faktureringsbehörighet (com.android.vending.BILLING), som bara behövs för den frivilliga dricksen. Den har ingen internetbehörighet."
+          "Android-appen begär tre behörigheter: Google Plays betalningsbehörighet (com.android.vending.BILLING), som bara behövs för de frivilliga dricksen, samt WAKE_LOCK och RECEIVE_BOOT_COMPLETED, som bara tjänar sändningen till andra appar: de låter drycker som väntar på en ansluten app levereras i bakgrunden och efter en omstart. Den har ingen internetbehörighet."
         ],
         [
           "Ändringar",
@@ -572,6 +620,10 @@
           "Drikkene du legger til, tellingene, rundehistorikken, prisene og innstillingene lagres bare i den lokale lagringen på din egen enhet. Android-appen er unntatt fra Googles skysikkerhetskopi, så de forlater aldri enheten av seg selv. Du kan selv eksportere dem til en fil (Innstillinger → Dine data) og importere filen på en annen enhet; filen havner bare der du lagrer eller sender den. På Android 12 og nyere kan også den direkte overføringen fra telefon til telefon ved oppsett av en ny telefon kopiere dem — fra enhet til enhet, ikke via en server. Avinstallerer du appen eller tømmer lagringen, slettes de permanent; uten eksport kan ingen, heller ikke utvikleren, gjenopprette dem."
         ],
         [
+          "Sende drikker til andre apper",
+          "I Android-appen kan du under Innstillinger → Send til andre apper koble til en annen app på telefonen, for eksempel en dagbok. Det er av til du kobler til en app der og godkjenner den i den appen. Fra da av overleveres hver drikk du teller for deg selv — typen, navnet og klokkeslettet — direkte på enheten til den appen: aldri via en server og aldri vennenes drikker. Hva den appen gjør med dem, styres av dens egen personvernerklæring. Du kan koble fra når som helst, i hvilken som helst av appene; drikker som allerede er sendt, blir liggende i den andre appen til du sletter dem der."
+        ],
+        [
           "Ingen nettverkstilgang",
           "Android-appen er bygget uten INTERNET-tillatelsen, så den er teknisk ute av stand til å sende noe noe sted. Nettversjonen lastes én gang og kjører deretter helt frakoblet fra hurtigbufferen."
         ],
@@ -589,7 +641,7 @@
         ],
         [
           "Tillatelser",
-          "Android-appen ber om én eneste tillatelse, Google Plays faktureringstillatelse (com.android.vending.BILLING), som bare trengs for de frivillige tipsene. Den har ingen internettillatelse."
+          "Android-appen ber om tre tillatelser: Google Plays betalingstillatelse (com.android.vending.BILLING), som bare trengs for de frivillige tipsene, samt WAKE_LOCK og RECEIVE_BOOT_COMPLETED, som bare tjener sendingen til andre apper: de lar drikker som venter på en tilkoblet app, leveres i bakgrunnen og etter en omstart. Den har ingen internettillatelse."
         ],
         [
           "Endringer",
@@ -618,6 +670,10 @@
           "Lisäämäsi juomat, laskurit, kierroshistoria, hinnat ja asetukset tallennetaan vain oman laitteesi paikalliseen tallennustilaan. Android-sovellus on suljettu pois Googlen pilvivarmuuskopiosta, joten ne eivät koskaan poistu laitteelta itsestään. Voit itse viedä ne tiedostoon (Asetukset → Tietosi) ja tuoda tiedoston toiseen laitteeseen; tiedosto menee vain sinne, minne tallennat tai lähetät sen. Android 12:ssa ja uudemmissa myös suora puhelimesta puhelimeen -siirto uutta puhelinta käyttöönotettaessa voi kopioida ne — laitteelta laitteelle, ei palvelimen kautta. Sovelluksen poistaminen tai sen tallennustilan tyhjentäminen poistaa ne pysyvästi; ilman vientiä kukaan, ei edes kehittäjä, voi palauttaa niitä."
         ],
         [
+          "Juomien lähettäminen muihin sovelluksiin",
+          "Android-sovelluksessa voit yhdistää puhelimesi toisen sovelluksen, kuten päiväkirjan, kohdassa Asetukset → Lähetä muihin sovelluksiin. Se on pois päältä, kunnes yhdistät sovelluksen siellä ja hyväksyt sen kyseisessä sovelluksessa. Siitä lähtien jokainen itsellesi laskemasi juoma — sen laji, nimi ja kellonaika — luovutetaan suoraan laitteella tälle sovellukselle: ei koskaan palvelimen kautta eikä koskaan ystäviesi juomia. Mitä tuo sovellus niillä tekee, määräytyy sen oman tietosuojakäytännön mukaan. Voit katkaista yhteyden milloin tahansa kummassa tahansa sovelluksessa; jo lähetetyt juomat jäävät toiseen sovellukseen, kunnes poistat ne sieltä."
+        ],
+        [
           "Ei verkkoyhteyttä",
           "Android-sovellus on rakennettu ilman INTERNET-käyttöoikeutta, joten se ei teknisesti pysty lähettämään mitään minnekään. Verkkoversio latautuu kerran ja toimii sen jälkeen täysin offline-tilassa välimuististaan."
         ],
@@ -635,7 +691,7 @@
         ],
         [
           "Käyttöoikeudet",
-          "Android-sovellus pyytää yhden ainoan käyttöoikeuden, Google Playn laskutusoikeuden (com.android.vending.BILLING), jota tarvitaan vain vapaaehtoisiin tippeihin. Sillä ei ole internet-käyttöoikeutta."
+          "Android-sovellus pyytää kolmea käyttöoikeutta: Google Playn laskutusoikeutta (com.android.vending.BILLING), jota tarvitaan vain vapaaehtoisiin tippeihin, sekä WAKE_LOCK- ja RECEIVE_BOOT_COMPLETED-oikeuksia, jotka palvelevat vain lähettämistä muihin sovelluksiin: niiden avulla yhdistettyä sovellusta odottavat juomat toimitetaan taustalla ja uudelleenkäynnistyksen jälkeen. Internet-oikeutta sillä ei ole."
         ],
         [
           "Muutokset",
@@ -664,6 +720,10 @@
           "A hozzáadott italok, a számlálók, a körök előzményei, az árak és a beállítások csak a saját eszközöd helyi tárhelyén vannak. Az Android-alkalmazás ki van zárva a Google felhőalapú biztonsági mentéséből, így magától soha nem hagyják el az eszközt. Saját magad exportálhatod őket fájlba (Beállítások → Adataid), és importálhatod a fájlt egy másik eszközön; a fájl csak oda kerül, ahová mented vagy elküldöd. Android 12-n és újabbon az új telefon beállításakor használt közvetlen telefonról telefonra átvitel is átmásolhatja őket — eszközről eszközre, nem szerveren keresztül. Az alkalmazás eltávolítása vagy a tárhelyének törlése véglegesen törli őket; exportálás nélkül senki, a fejlesztő sem tudja visszaállítani őket."
         ],
         [
+          "Italok küldése más alkalmazásoknak",
+          "Az Android-alkalmazásban a Beállítások → Küldés más alkalmazásoknak alatt összekapcsolhatsz egy másik alkalmazást a telefonodon, például egy naplót. Ez ki van kapcsolva, amíg ott össze nem kapcsolsz egy alkalmazást, és jóvá nem hagyod abban az alkalmazásban. Ettől kezdve minden ital, amelyet magadnak számolsz — a fajtája, a neve és az időpont — közvetlenül az eszközön kerül át ahhoz az alkalmazáshoz: soha nem szerveren keresztül, és soha nem a barátaid italai. Hogy az az alkalmazás mit kezd velük, arra a saját adatvédelmi szabályzata vonatkozik. Bármikor leválaszthatod bármelyik alkalmazásban; a már elküldött italok a másik alkalmazásban maradnak, amíg ott nem törlöd őket."
+        ],
+        [
           "Nincs hálózati hozzáférés",
           "Az Android-alkalmazás INTERNET engedély nélkül készül, így technikailag képtelen bármit bárhová elküldeni. A webes változat egyszer betöltődik, utána teljesen offline fut a gyorsítótárából."
         ],
@@ -681,7 +741,7 @@
         ],
         [
           "Engedélyek",
-          "Az Android-alkalmazás egyetlen engedélyt kér, a Google Play számlázási engedélyét (com.android.vending.BILLING), amely csak az önkéntes borravalóhoz kell. Internetengedélye nincs."
+          "Az Android-alkalmazás három engedélyt kér: a Google Play számlázási engedélyét (com.android.vending.BILLING), amely csak az önkéntes borravalóhoz kell, valamint a WAKE_LOCK és a RECEIVE_BOOT_COMPLETED engedélyt, amelyek csak a más alkalmazásoknak való küldést szolgálják: lehetővé teszik, hogy az összekapcsolt alkalmazásra váró italok a háttérben és újraindítás után is megérkezzenek. Internetengedélye nincs."
         ],
         [
           "Változások",
@@ -710,6 +770,10 @@
           "Băuturile adăugate, numărătorile, istoricul rundelor, prețurile și setările sunt stocate doar în spațiul de stocare local al propriului dispozitiv. Aplicația Android este exclusă din backupul în cloud Google, așa că nu părăsesc niciodată dispozitivul de la sine. Le poți exporta singur într-un fișier (Setări → Datele tale) și importa fișierul pe alt dispozitiv; fișierul ajunge doar unde îl salvezi sau îl trimiți. Pe Android 12 și versiunile ulterioare, transferul direct de pe telefon pe telefon la configurarea unui telefon nou le poate copia și el — de pe un dispozitiv pe altul, nu printr-un server. Dezinstalarea aplicației sau ștergerea datelor ei le șterge definitiv; fără export, nimeni, nici dezvoltatorul, nu le poate recupera."
         ],
         [
+          "Trimiterea băuturilor către alte aplicații",
+          "În aplicația Android poți conecta o altă aplicație de pe telefon, cum ar fi un jurnal, din Setări → Trimite către alte aplicații. Este oprit până când conectezi acolo o aplicație și o aprobi în aplicația respectivă. De atunci, fiecare băutură pe care o numeri pentru tine — tipul, numele și ora — este predată acelei aplicații direct pe dispozitiv: niciodată printr-un server și niciodată băuturile prietenilor tăi. Ce face acea aplicație cu ele este guvernat de propria sa politică de confidențialitate. Te poți deconecta oricând, în oricare dintre cele două aplicații; băuturile deja trimise rămân în cealaltă aplicație până le ștergi acolo."
+        ],
+        [
           "Fără acces la rețea",
           "Aplicația Android este construită fără permisiunea INTERNET, deci este tehnic incapabilă să trimită ceva oriunde. Versiunea web se încarcă o dată și apoi rulează complet offline din memoria cache."
         ],
@@ -727,7 +791,7 @@
         ],
         [
           "Permisiuni",
-          "Aplicația Android cere o singură permisiune, permisiunea de facturare Google Play (com.android.vending.BILLING), necesară doar pentru bacșișurile opționale. Nu are permisiune de internet."
+          "Aplicația Android cere trei permisiuni: permisiunea de facturare Google Play (com.android.vending.BILLING), necesară doar pentru bacșișurile opționale, și WAKE_LOCK și RECEIVE_BOOT_COMPLETED, care servesc doar trimiterii către alte aplicații: permit ca băuturile care așteaptă o aplicație conectată să fie livrate în fundal și după o repornire. Nu are permisiune de internet."
         ],
         [
           "Modificări",
@@ -756,6 +820,10 @@
           "Pića koja dodate, vaši brojevi, povijest rundi, cijene i postavke pohranjuju se samo u lokalnoj pohrani vašeg uređaja. Aplikacija za Android isključena je iz Googleove sigurnosne kopije u oblaku, pa nikada sami ne napuštaju uređaj. Možete ih sami izvesti u datoteku (Postavke → Vaši podaci) i uvesti tu datoteku na drugom uređaju; datoteka ide samo onamo kamo je spremite ili pošaljete. Na Androidu 12 i novijem može ih kopirati i izravan prijenos s telefona na telefon pri postavljanju novog telefona — s uređaja na uređaj, ne preko poslužitelja. Deinstaliranje aplikacije ili brisanje njezine pohrane trajno ih briše; bez izvoza nitko, pa ni razvojni programer, ne može ih vratiti."
         ],
         [
+          "Slanje pića drugim aplikacijama",
+          "U aplikaciji za Android možete pod Postavke → Šalji drugim aplikacijama povezati drugu aplikaciju na telefonu, primjerice dnevnik. To je isključeno dok ondje ne povežete aplikaciju i ne odobrite je u toj aplikaciji. Od tada se svako piće koje brojite za sebe — njegova vrsta, naziv i vrijeme — predaje toj aplikaciji izravno na uređaju: nikad preko poslužitelja i nikad pića vaših prijatelja. Što ta aplikacija s njima radi, uređuju njezina vlastita pravila o privatnosti. Vezu možete prekinuti bilo kada, u bilo kojoj od dviju aplikacija; već poslana pića ostaju u drugoj aplikaciji dok ih ondje ne izbrišete."
+        ],
+        [
           "Bez pristupa mreži",
           "Aplikacija za Android izrađena je bez dopuštenja INTERNET, pa tehnički ne može ništa nikamo poslati. Web-verzija se učita jednom, a zatim radi potpuno izvanmrežno iz svoje predmemorije."
         ],
@@ -773,7 +841,7 @@
         ],
         [
           "Dopuštenja",
-          "Aplikacija za Android traži jedno jedino dopuštenje, Google Playevo dopuštenje za naplatu (com.android.vending.BILLING), potrebno samo za dobrovoljne napojnice. Nema dopuštenje za internet."
+          "Aplikacija za Android traži tri dopuštenja: dopuštenje za naplatu Google Playa (com.android.vending.BILLING), potrebno samo za dobrovoljne napojnice, te WAKE_LOCK i RECEIVE_BOOT_COMPLETED, koja služe samo slanju drugim aplikacijama: omogućuju da se pića koja čekaju povezanu aplikaciju isporuče u pozadini i nakon ponovnog pokretanja. Dopuštenje za internet nema."
         ],
         [
           "Promjene",
@@ -802,6 +870,10 @@
           "Добавените напитки, броенето, историята на рундовете, цените и настройките се съхраняват само в локалното хранилище на собственото ви устройство. Приложението за Android е изключено от облачното резервно копие на Google, така че те никога не напускат устройството сами. Можете сами да ги експортирате във файл (Настройки → Вашите данни) и да импортирате файла на друго устройство; файлът отива само там, където го запазите или изпратите. На Android 12 и по-нови прякото прехвърляне от телефон на телефон при настройване на нов телефон също може да ги копира — от устройство на устройство, не през сървър. Деинсталирането на приложението или изчистването на хранилището му ги изтрива завинаги; без експорт никой, включително разработчикът, не може да ги възстанови."
         ],
         [
+          "Изпращане на напитки към други приложения",
+          "В приложението за Android можете да свържете друго приложение на телефона си, например дневник, от Настройки → Изпращане към други приложения. Това е изключено, докато не свържете приложение там и не го одобрите в него. Оттогава всяка напитка, която броите за себе си — видът, името и часът ѝ, — се предава на това приложение директно на устройството: никога през сървър и никога напитките на приятелите ви. Какво прави това приложение с тях, се урежда от собствената му политика за поверителност. Можете да прекъснете връзката по всяко време, в което и да е от двете приложения; вече изпратените напитки остават в другото приложение, докато не ги изтриете там."
+        ],
+        [
           "Без достъп до мрежата",
           "Приложението за Android е изградено без разрешението INTERNET, така че технически не може да изпрати нищо никъде. Уеб версията се зарежда веднъж и после работи изцяло офлайн от кеша си."
         ],
@@ -819,7 +891,7 @@
         ],
         [
           "Разрешения",
-          "Приложението за Android иска едно-единствено разрешение — разрешението за таксуване на Google Play (com.android.vending.BILLING), нужно само за доброволните бакшиши. То няма разрешение за интернет."
+          "Приложението за Android иска три разрешения: разрешението за плащания на Google Play (com.android.vending.BILLING), нужно само за доброволните бакшиши, както и WAKE_LOCK и RECEIVE_BOOT_COMPLETED, които служат само за изпращането към други приложения: те позволяват напитките, чакащи свързано приложение, да бъдат доставени във фонов режим и след рестартиране. Разрешение за интернет няма."
         ],
         [
           "Промени",
@@ -848,6 +920,10 @@
           "Τα ποτά που προσθέτετε, οι μετρήσεις, το ιστορικό των γύρων, οι τιμές και οι ρυθμίσεις αποθηκεύονται μόνο στον τοπικό χώρο αποθήκευσης της δικής σας συσκευής. Η εφαρμογή Android εξαιρείται από το αντίγραφο ασφαλείας της Google στο cloud, οπότε δεν φεύγουν ποτέ μόνα τους από τη συσκευή. Μπορείτε να τα εξαγάγετε εσείς σε αρχείο (Ρυθμίσεις → Τα δεδομένα σας) και να εισαγάγετε το αρχείο σε άλλη συσκευή· το αρχείο πηγαίνει μόνο όπου το αποθηκεύσετε ή το στείλετε. Σε Android 12 και νεότερα, η άμεση μεταφορά από τηλέφωνο σε τηλέφωνο κατά τη ρύθμιση νέου τηλεφώνου μπορεί επίσης να τα αντιγράψει — από συσκευή σε συσκευή, όχι μέσω διακομιστή. Η απεγκατάσταση της εφαρμογής ή η εκκαθάριση του χώρου αποθήκευσής της τα διαγράφει οριστικά· χωρίς εξαγωγή, κανείς, ούτε ο προγραμματιστής, δεν μπορεί να τα ανακτήσει."
         ],
         [
+          "Αποστολή ποτών σε άλλες εφαρμογές",
+          "Στην εφαρμογή Android μπορείτε να συνδέσετε μια άλλη εφαρμογή του τηλεφώνου σας, όπως ένα ημερολόγιο, από Ρυθμίσεις → Αποστολή σε άλλες εφαρμογές. Είναι απενεργοποιημένο μέχρι να συνδέσετε εκεί μια εφαρμογή και να την εγκρίνετε σε αυτήν. Από τότε, κάθε ποτό που μετράτε για τον εαυτό σας — το είδος, το όνομα και η ώρα του — παραδίδεται σε αυτή την εφαρμογή απευθείας στη συσκευή: ποτέ μέσω διακομιστή και ποτέ τα ποτά των φίλων σας. Το τι κάνει αυτή η εφαρμογή με αυτά διέπεται από τη δική της πολιτική απορρήτου. Μπορείτε να αποσυνδεθείτε οποιαδήποτε στιγμή, σε οποιαδήποτε από τις δύο εφαρμογές· τα ποτά που έχουν ήδη σταλεί παραμένουν στην άλλη εφαρμογή μέχρι να τα διαγράψετε εκεί."
+        ],
+        [
           "Χωρίς πρόσβαση στο δίκτυο",
           "Η εφαρμογή Android κατασκευάζεται χωρίς την άδεια INTERNET, οπότε είναι τεχνικά ανίκανη να στείλει οτιδήποτε οπουδήποτε. Η έκδοση web φορτώνεται μία φορά και μετά λειτουργεί εντελώς εκτός σύνδεσης από την προσωρινή μνήμη της."
         ],
@@ -865,7 +941,7 @@
         ],
         [
           "Άδειες",
-          "Η εφαρμογή Android ζητά μία μόνο άδεια, την άδεια χρέωσης του Google Play (com.android.vending.BILLING), που χρειάζεται μόνο για τα προαιρετικά φιλοδωρήματα. Δεν έχει άδεια πρόσβασης στο διαδίκτυο."
+          "Η εφαρμογή Android ζητά τρία δικαιώματα: το δικαίωμα χρέωσης του Google Play (com.android.vending.BILLING), που χρειάζεται μόνο για τα προαιρετικά φιλοδωρήματα, καθώς και τα WAKE_LOCK και RECEIVE_BOOT_COMPLETED, που εξυπηρετούν μόνο την αποστολή σε άλλες εφαρμογές: επιτρέπουν στα ποτά που περιμένουν μια συνδεδεμένη εφαρμογή να παραδοθούν στο παρασκήνιο και μετά από επανεκκίνηση. Δεν έχει δικαίωμα πρόσβασης στο διαδίκτυο."
         ],
         [
           "Αλλαγές",
@@ -894,6 +970,10 @@
           "Додані напої, лічильники, історія кіл, ціни й налаштування зберігаються лише в локальному сховищі вашого пристрою. Застосунок для Android виключено з хмарного резервного копіювання Google, тож вони ніколи не залишають пристрій самі. Ви можете самі експортувати їх у файл (Налаштування → Ваші дані) й імпортувати цей файл на іншому пристрої; файл потрапляє лише туди, куди ви його збережете чи надішлете. На Android 12 і новіших пряме перенесення з телефона на телефон під час налаштування нового телефона також може їх скопіювати — з пристрою на пристрій, не через сервер. Видалення застосунку або очищення його сховища стирає їх назавжди; без експорту ніхто, зокрема й розробник, не зможе їх відновити."
         ],
         [
+          "Надсилання напоїв в інші застосунки",
+          "У застосунку для Android ви можете підключити інший застосунок на телефоні, наприклад щоденник, у розділі Налаштування → Надсилати в інші застосунки. Це вимкнено, доки ви не підключите там застосунок і не схвалите його в ньому. Відтоді кожен напій, який ви рахуєте для себе, — його вид, назва й час — передається цьому застосунку безпосередньо на пристрої: ніколи через сервер і ніколи напої ваших друзів. Що цей застосунок робить із ними, регулює його власна політика конфіденційності. Ви можете відключити його будь-коли в будь-якому з двох застосунків; уже надіслані напої залишаються в іншому застосунку, доки ви їх там не видалите."
+        ],
+        [
           "Без доступу до мережі",
           "Застосунок для Android зібрано без дозволу INTERNET, тож він технічно не здатен нікуди нічого надіслати. Вебверсія завантажується один раз, а потім працює повністю офлайн зі свого кешу."
         ],
@@ -911,7 +991,7 @@
         ],
         [
           "Дозволи",
-          "Застосунок для Android запитує єдиний дозвіл — дозвіл оплати Google Play (com.android.vending.BILLING), потрібний лише для добровільних чайових. Дозволу на інтернет у нього немає."
+          "Застосунок для Android запитує три дозволи: дозвіл на оплату Google Play (com.android.vending.BILLING), потрібний лише для добровільних чайових, а також WAKE_LOCK і RECEIVE_BOOT_COMPLETED, які служать лише надсиланню в інші застосунки: вони дають змогу доставити у фоні й після перезапуску напої, що чекають на підключений застосунок. Дозволу на інтернет він не має."
         ],
         [
           "Зміни",
@@ -940,6 +1020,10 @@
           "Eklediğiniz içecekler, sayılarınız, tur geçmişi, fiyatlar ve ayarlar yalnızca cihazınızın yerel depolama alanında saklanır. Android uygulaması Google'ın bulut yedeklemesinin dışında tutulur; bu yüzden veriler cihazdan kendiliğinden hiç çıkmaz. Bunları kendiniz bir dosyaya aktarabilir (Ayarlar → Verilerin) ve bu dosyayı başka bir cihazda içe aktarabilirsiniz; dosya yalnızca kaydettiğiniz ya da gönderdiğiniz yere gider. Android 12 ve sonrasında, yeni bir telefon kurulurken yapılan doğrudan telefondan telefona aktarım da bunları kopyalayabilir — sunucu üzerinden değil, cihazdan cihaza. Uygulamayı kaldırmak veya depolama alanını temizlemek bunları kalıcı olarak siler; dışa aktarım olmadan, geliştirici dahil hiç kimse bunları geri getiremez."
         ],
         [
+          "İçecekleri diğer uygulamalara göndermek",
+          "Android uygulamasında, Ayarlar → Diğer uygulamalara gönder altında telefonundaki başka bir uygulamayı, örneğin bir günlüğü bağlayabilirsin. Orada bir uygulama bağlayıp o uygulamada onaylayana kadar bu kapalıdır. O andan itibaren kendin için saydığın her içecek — türü, adı ve saati — doğrudan cihaz üzerinde o uygulamaya aktarılır: asla bir sunucu üzerinden değil ve asla arkadaşlarının içecekleri değil. O uygulamanın bunlarla ne yaptığı kendi gizlilik politikasına tabidir. Bağlantıyı istediğin zaman iki uygulamadan birinde kesebilirsin; gönderilmiş içecekler, sen orada silene kadar diğer uygulamada kalır."
+        ],
+        [
           "Ağ erişimi yok",
           "Android uygulaması INTERNET izni olmadan derlenir, bu yüzden teknik olarak hiçbir şey gönderemez. Web sürümü bir kez yüklenir ve sonrasında tamamen çevrimdışı olarak önbelleğinden çalışır."
         ],
@@ -957,7 +1041,7 @@
         ],
         [
           "İzinler",
-          "Android uygulaması tek bir izin ister: yalnızca isteğe bağlı bahşiş için gereken Google Play faturalandırma izni (com.android.vending.BILLING). İnternet izni yoktur."
+          "Android uygulaması üç izin ister: yalnızca isteğe bağlı bahşişler için gereken Google Play faturalandırma izni (com.android.vending.BILLING) ile yalnızca diğer uygulamalara göndermeye hizmet eden WAKE_LOCK ve RECEIVE_BOOT_COMPLETED: bunlar, bağlı bir uygulamayı bekleyen içeceklerin arka planda ve yeniden başlatmadan sonra teslim edilmesini sağlar. İnternet izni yoktur."
         ],
         [
           "Değişiklikler",
@@ -986,6 +1070,10 @@
           "Добавленные вами напитки, счёт, история кругов, цены и настройки хранятся только в локальном хранилище вашего устройства. Android-приложение исключено из облачного резервного копирования Google, поэтому сами по себе данные никогда не покидают устройство. Вы можете сами экспортировать их в файл (Настройки → Ваши данные) и импортировать этот файл на другом устройстве; файл попадает только туда, куда вы его сохраните или отправите. Начиная с Android 12 их также может перенести прямая передача с телефона на телефон при настройке нового устройства — напрямую между устройствами, а не через сервер. Удаление приложения или очистка его хранилища стирает их навсегда; без экспорта никто, включая разработчика, не сможет их восстановить."
         ],
         [
+          "Отправка напитков в другие приложения",
+          "В приложении для Android вы можете подключить другое приложение на телефоне, например дневник, в разделе Настройки → Отправлять в другие приложения. Это выключено, пока вы не подключите там приложение и не подтвердите его в нём. С этого момента каждый напиток, который вы считаете для себя, — его вид, название и время — передаётся этому приложению прямо на устройстве: никогда через сервер и никогда напитки ваших друзей. Что это приложение с ними делает, регулируется его собственной политикой конфиденциальности. Вы можете отключить его в любой момент в любом из двух приложений; уже отправленные напитки остаются в другом приложении, пока вы их там не удалите."
+        ],
+        [
           "Нет доступа к сети",
           "Android-приложение собирается без разрешения INTERNET, поэтому технически не способно что-либо отправить. Веб-версия загружается один раз и далее работает полностью офлайн из своего кэша."
         ],
@@ -1003,7 +1091,7 @@
         ],
         [
           "Разрешения",
-          "Android-приложение запрашивает одно-единственное разрешение — платёжное разрешение Google Play (com.android.vending.BILLING), нужное только для добровольных чаевых. Разрешения на доступ к интернету у него нет."
+          "Приложение для Android запрашивает три разрешения: разрешение на оплату Google Play (com.android.vending.BILLING), нужное только для добровольных чаевых, а также WAKE_LOCK и RECEIVE_BOOT_COMPLETED, которые служат только отправке в другие приложения: они позволяют доставить в фоне и после перезагрузки напитки, ожидающие подключённое приложение. Разрешения на доступ в интернет у него нет."
         ],
         [
           "Изменения",
@@ -1032,6 +1120,10 @@
           "追加した飲み物、カウント、ラウンドの履歴、価格、設定は、お使いの端末のローカルストレージにのみ保存されます。Android版はGoogleのクラウドバックアップの対象外にしているため、データが勝手に端末の外へ出ることはありません。ご自身でファイルにエクスポートし（設定 → あなたのデータ）、別の端末でそのファイルをインポートできます。ファイルは保存先や送信先として選んだ場所にだけ置かれます。Android 12以降では、新しいスマホの初期設定時に行う端末間の直接転送でもコピーされることがあります（サーバーを経由せず端末から端末へ）。アプリのアンインストールやストレージの消去でデータは完全に削除され、エクスポートがなければ開発者を含め誰も復元できません。"
         ],
         [
+          "他のアプリへの飲み物の送信",
+          "Android アプリでは、設定 → 他のアプリに送る から、日記などスマホ上の別のアプリを接続できます。そこでアプリを接続し、そのアプリで承認するまではオフです。それ以降、自分の分として数えた飲み物（種類・名前・時刻）が、端末上で直接そのアプリに渡されます。サーバーを経由することはなく、友だちの飲み物が渡されることもありません。そのアプリでの扱いは、そのアプリ自身のプライバシーポリシーに従います。接続はどちらのアプリからでもいつでも解除できます。送信済みの飲み物は、相手のアプリで削除するまでそこに残ります。"
+        ],
+        [
           "ネットワークアクセスなし",
           "Android版はINTERNET権限なしでビルドされているため、技術的に何も送信できません。ウェブ版は一度読み込まれた後、キャッシュから完全にオフラインで動作します。"
         ],
@@ -1049,7 +1141,7 @@
         ],
         [
           "権限",
-          "Android版が要求する権限は、任意のチップにのみ必要なGoogle Playの課金権限（com.android.vending.BILLING）の1つだけです。インターネット権限はありません。"
+          "Android アプリが要求する権限は3つです。任意のチップにのみ必要な Google Play の課金権限（com.android.vending.BILLING）と、他のアプリへの送信にのみ使う WAKE_LOCK と RECEIVE_BOOT_COMPLETED です。後の2つにより、接続したアプリを待っている飲み物がバックグラウンドや再起動後にも届けられます。インターネットの権限はありません。"
         ],
         [
           "変更",
@@ -1078,6 +1170,10 @@
           "您添加的饮品、计数、每轮历史记录、价格和设置仅保存在您设备的本地存储中。Android 应用已排除在 Google 云备份之外，因此这些数据不会自行离开设备。您可以自行将其导出为文件（设置 → 你的数据），并在另一台设备上导入该文件；文件只会到达您保存或发送的地方。在 Android 12 及以上版本中，设置新手机时的手机间直接传输也可能复制这些数据——在设备之间直接进行，不经过服务器。卸载应用或清除其存储会永久删除这些数据；如果没有导出，任何人（包括开发者）都无法恢复。"
         ],
         [
+          "将饮品发送到其他应用",
+          "在 Android 应用中，你可以在 设置 → 发送到其他应用 中连接手机上的另一个应用，比如日记。在你于此处连接某个应用并在该应用中批准之前，此功能处于关闭状态。此后，你为自己计数的每一杯饮品——种类、名称和时间——都会直接在设备上交给该应用：绝不经过服务器，也绝不包括朋友的饮品。该应用如何处理这些数据，受其自身隐私政策约束。你可以随时在任一应用中断开连接；已发送的饮品会保留在另一个应用中，直到你在那里删除。"
+        ],
+        [
           "无网络访问权限",
           "Android 版本在构建时未包含 INTERNET 权限，因此在技术上无法发送任何内容。网页版加载一次后，即完全离线地从缓存运行。"
         ],
@@ -1095,7 +1191,7 @@
         ],
         [
           "权限",
-          "Android 应用仅请求一项权限，即 Google Play 结算权限（com.android.vending.BILLING），仅用于自愿打赏。它没有联网权限。"
+          "Android 应用申请三项权限：Google Play 的结算权限（com.android.vending.BILLING），仅用于可选的打赏；以及 WAKE_LOCK 和 RECEIVE_BOOT_COMPLETED，仅用于发送到其他应用：它们让等待已连接应用的饮品能在后台以及重启后送达。它没有联网权限。"
         ],
         [
           "变更",
