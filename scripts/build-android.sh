@@ -42,6 +42,31 @@ if [ -z "${ANDROID_HOME:-}" ] && [ -z "${ANDROID_SDK_ROOT:-}" ]; then
   exit 1
 fi
 
+# --- ADX checkout ----------------------------------------------------------
+# ADX is built from a source checkout shared with Kladde (android/settings.gradle).
+# Debug builds take it as it is, half-edited files included. A release must
+# be rebuildable, so its ADX has to be committed and on origin/main.
+ADX_DIR="${ADX_DIR:-../android-apx}"
+case "$ADX_DIR" in /*) ;; *) ADX_DIR="$ROOT/$ADX_DIR" ;; esac
+if [ ! -d "$ADX_DIR/.git" ]; then
+  echo "ADX checkout not found at $ADX_DIR — set ADX_DIR (see .env.example)." >&2
+  exit 1
+fi
+ADX_COMMIT="$(git -C "$ADX_DIR" rev-parse --short HEAD)"
+if [ "$TARGET" != "debug" ]; then
+  if [ -n "$(git -C "$ADX_DIR" status --porcelain --untracked-files=no)" ]; then
+    echo "ADX at $ADX_DIR has uncommitted changes — commit them before a release build." >&2
+    git -C "$ADX_DIR" status --short --untracked-files=no >&2
+    exit 1
+  fi
+  git -C "$ADX_DIR" fetch --quiet origin main
+  if ! git -C "$ADX_DIR" merge-base --is-ancestor HEAD origin/main; then
+    echo "ADX commit $ADX_COMMIT is not on origin/main — push it before a release build." >&2
+    exit 1
+  fi
+fi
+echo "ADX ${ADX_COMMIT} from ${ADX_DIR}"
+
 VERSION="$(node -p "require('./package.json').version")"
 VERSION_CODE="$(node -p "require('./package.json').androidVersionCode")"
 echo "Building Steppi's Beer Counter ${VERSION} (versionCode ${VERSION_CODE})"
@@ -79,6 +104,8 @@ case "$TARGET" in
 esac
 
 echo "==> Gradle :app:${GRADLE_TASK}"
+BUILD_STAMP="$(mktemp)"
+trap 'rm -f "$BUILD_STAMP"' EXIT
 (cd android && ./gradlew --no-daemon "app:${GRADLE_TASK}")
 
 # --- collect ---------------------------------------------------------------
@@ -105,6 +132,11 @@ do
   esac
   cp "$artefact" "$dest"
   echo "  → ${dest#"$ROOT"/}  ($(du -h "$dest" | cut -f1))"
+  # Which ADX went into it, so a release can be rebuilt — only for what this
+  # run built, not for an older artefact Gradle left in place.
+  if [ "$artefact" -nt "$BUILD_STAMP" ]; then
+    git -C "$ADX_DIR" rev-parse HEAD > "${dest%.*}.adx-commit"
+  fi
 done
 
 # --- verify signing --------------------------------------------------------

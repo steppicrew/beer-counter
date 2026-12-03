@@ -20,6 +20,12 @@ Gradle 9.6 / AGP 9.5 **reject JDK 25**, which is the system default.
 old root-owned `/opt/android-sdk`); `build-android.sh` sources it. For a bare
 `./gradlew`, `set -a; . ./.env; set +a` first.
 
+ADX (App Data Exchange) is built from source, from one checkout shared with
+Kladde: `ADX_DIR` (environment or `.env`, relative to the repo root; default
+`../android-apx`). Debug builds take it as it is; release builds refuse
+uncommitted ADX changes or a commit not on `origin/main`, and write the ADX
+commit beside the artefact (`build-output/*.adx-commit`).
+
 `magick`, `qrencode` and `zbarimg` are used by the asset scripts. Noto Sans CJK
 lives in `~/.local/share/fonts` — without it the ja/zh feature graphics render
 blank rather than failing loudly.
