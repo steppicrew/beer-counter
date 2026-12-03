@@ -75,6 +75,18 @@ interface AdxPlugin {
 const Adx = registerPlugin<AdxPlugin>('Adx');
 
 /**
+ * Apps known to take drinks, suggested with a store link while none of them
+ * is installed. Its debug twin (`<package>.debug`) counts as installed.
+ */
+export const KNOWN_RECEIVERS: { packageName: string; label: string; descriptionKey: MessageKey }[] = [
+  { packageName: 'de.steppicrew.kladde', label: 'Kladde', descriptionKey: 'adx.kladde' },
+];
+
+export function storeLink(packageName: string): string {
+  return `https://play.google.com/store/apps/details?id=${encodeURIComponent(packageName)}`;
+}
+
+/**
  * Stream per icon. No volume or strength: the app does not ask for them, and
  * a typical glass sent as a fact would be logged as one. An absent attr tells
  * the receiver "unknown", so it can ask the user instead.

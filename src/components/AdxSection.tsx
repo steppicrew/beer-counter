@@ -7,6 +7,8 @@ import {
   adxReceivers,
   adxSendNow,
   adxTargets,
+  KNOWN_RECEIVERS,
+  storeLink,
   type AdxReceiver,
   type AdxTarget,
 } from '../lib/adx';
@@ -82,11 +84,20 @@ function AdxList() {
   const [rows, setRows] = useState<Row[] | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
+  const [suggested, setSuggested] = useState<typeof KNOWN_RECEIVERS>([]);
 
   const refresh = () =>
-    Promise.all([adxReceivers(), adxTargets()]).then(([receivers, targets]) =>
-      setRows(rowsOf(receivers, targets)),
-    );
+    Promise.all([adxReceivers(), adxTargets()]).then(([receivers, targets]) => {
+      setRows(rowsOf(receivers, targets));
+      setSuggested(
+        KNOWN_RECEIVERS.filter(
+          (known) =>
+            !receivers.some(
+              (r) => r.packageName === known.packageName || r.packageName === `${known.packageName}.debug`,
+            ),
+        ),
+      );
+    });
 
   useEffect(() => {
     refresh().catch(() => setRows([]));
@@ -106,7 +117,9 @@ function AdxList() {
     <div className="field">
       <span className="field__label">{t('adx.title')}</span>
       <span className="field__hint">{t('adx.hint')}</span>
-      {rows !== null && rows.length === 0 && <span className="field__hint">{t('adx.none')}</span>}
+      {rows !== null && rows.length === 0 && suggested.length === 0 && (
+        <span className="field__hint">{t('adx.none')}</span>
+      )}
       {rows?.map((row) => {
         const state = row.target?.state ?? 'DISCONNECTED';
         const linked = LINKED.has(state);
@@ -157,6 +170,21 @@ function AdxList() {
           </div>
         );
       })}
+      {/* Not installed yet: the store opens in its own app (Capacitor hands
+          any foreign URL to Android), so this needs no network here. */}
+      {suggested.map((known) => (
+        <div key={known.packageName} className="adx-app">
+          <div className="adx-app__text">
+            <span className="adx-app__name">{known.label}</span>
+            <span className="field__hint">{t(known.descriptionKey)}</span>
+          </div>
+          <div className="adx-app__actions">
+            <a className="btn btn--ghost adx-app__link" href={storeLink(known.packageName)}>
+              {t('adx.install')}
+            </a>
+          </div>
+        </div>
+      ))}
       {failed && (
         <span className="field__hint" role="status">
           {t('adx.failed')}
