@@ -2,6 +2,36 @@
   "$comment": "Newest first. Each entry lists one short line per language. release-notes.mjs renders these into Play Console <lang> blocks, dropping the oldest entries when the 500-char limit is hit.",
   "releases": [
     {
+      "version": "1.7.24",
+      "date": "2026-12-03",
+      "notes": {
+        "en": "Send your drinks to another app on your phone, such as the Kladde diary: Settings → Send to other apps. Off until you connect one, and only your own drinks.",
+        "de": "Schick deine Getränke an eine andere App auf deinem Handy, etwa das Tagebuch Kladde: Einstellungen → An andere Apps senden. Aus, bis du eine verbindest, und nur deine eigenen Getränke.",
+        "fr": "Envoyez vos boissons à une autre appli de votre téléphone, comme le journal Kladde : Paramètres → Envoyer à d’autres applis. Désactivé tant que vous n’en connectez pas une, et seulement vos propres boissons.",
+        "es": "Envía tus bebidas a otra app de tu móvil, como el diario Kladde: Ajustes → Enviar a otras apps. Desactivado hasta que conectes una, y solo tus propias bebidas.",
+        "it": "Invia le tue bevande a un’altra app del telefono, come il diario Kladde: Impostazioni → Invia ad altre app. Disattivato finché non ne colleghi una, e solo le tue bevande.",
+        "nl": "Stuur je drankjes naar een andere app op je telefoon, zoals het dagboek Kladde: Instellingen → Naar andere apps sturen. Uit tot je er een koppelt, en alleen je eigen drankjes.",
+        "pl": "Wysyłaj swoje napoje do innej aplikacji na telefonie, np. dziennika Kladde: Ustawienia → Wysyłaj do innych aplikacji. Wyłączone, dopóki jej nie połączysz, i tylko twoje własne napoje.",
+        "pt": "Envia as tuas bebidas para outra app do telemóvel, como o diário Kladde: Definições → Enviar para outras apps. Desligado até ligares uma, e só as tuas próprias bebidas.",
+        "cs": "Posílej své nápoje do jiné aplikace v telefonu, třeba do deníku Kladde: Nastavení → Posílat do jiných aplikací. Vypnuté, dokud nějakou nepřipojíš, a jen tvoje vlastní nápoje.",
+        "sk": "Posielajte svoje nápoje do inej aplikácie v telefóne, napríklad do denníka Kladde: Nastavenia → Posielať do iných aplikácií. Vypnuté, kým nejakú nepripojíte, a len vaše vlastné nápoje.",
+        "da": "Send dine drikke til en anden app på telefonen, fx dagbogen Kladde: Indstillinger → Send til andre apps. Slået fra, indtil du forbinder en, og kun dine egne drikke.",
+        "sv": "Skicka dina drycker till en annan app på telefonen, till exempel dagboken Kladde: Inställningar → Skicka till andra appar. Avstängt tills du ansluter en, och bara dina egna drycker.",
+        "nb": "Send drikkene dine til en annen app på telefonen, for eksempel dagboken Kladde: Innstillinger → Send til andre apper. Av til du kobler til en, og bare dine egne drikker.",
+        "fi": "Lähetä juomasi toiseen sovellukseen puhelimessasi, kuten Kladde-päiväkirjaan: Asetukset → Lähetä muihin sovelluksiin. Pois päältä, kunnes yhdistät sellaisen, ja vain omat juomasi.",
+        "hu": "Küldd az italaidat egy másik alkalmazásba a telefonodon, például a Kladde naplóba: Beállítások → Küldés más alkalmazásoknak. Ki van kapcsolva, amíg össze nem kapcsolsz egyet, és csak a saját italaidat.",
+        "ro": "Trimite-ți băuturile către altă aplicație de pe telefon, cum ar fi jurnalul Kladde: Setări → Trimite către alte aplicații. Oprit până conectezi una, și doar băuturile tale.",
+        "hr": "Šaljite svoja pića drugoj aplikaciji na telefonu, primjerice dnevniku Kladde: Postavke → Šalji drugim aplikacijama. Isključeno dok je ne povežete, i samo vaša vlastita pića.",
+        "bg": "Изпращайте напитките си към друго приложение на телефона, например дневника Kladde: Настройки → Изпращане към други приложения. Изключено, докато не свържете такова, и само вашите собствени напитки.",
+        "el": "Στείλτε τα ποτά σας σε μια άλλη εφαρμογή του τηλεφώνου, όπως το ημερολόγιο Kladde: Ρυθμίσεις → Αποστολή σε άλλες εφαρμογές. Απενεργοποιημένο μέχρι να συνδέσετε μία, και μόνο τα δικά σας ποτά.",
+        "uk": "Надсилайте свої напої в інший застосунок на телефоні, наприклад у щоденник Kladde: Налаштування → Надсилати в інші застосунки. Вимкнено, доки ви його не підключите, і лише ваші власні напої.",
+        "tr": "İçeceklerini telefonundaki başka bir uygulamaya, örneğin Kladde günlüğüne gönder: Ayarlar → Diğer uygulamalara gönder. Sen bağlayana kadar kapalı, ve yalnızca kendi içeceklerin.",
+        "ru": "Отправляйте свои напитки в другое приложение на телефоне, например в дневник Kladde: Настройки → Отправлять в другие приложения. Выключено, пока вы его не подключите, и только ваши собственные напитки.",
+        "ja": "飲み物をスマホの別のアプリ（日記アプリ Kladde など）に送れるようになりました：設定 → 他のアプリに送る。接続するまではオフで、送るのは自分の飲み物だけです。",
+        "zh": "现在可以把饮品发送到手机上的另一个应用，例如日记应用 Kladde：设置 → 发送到其他应用。连接之前处于关闭状态，且只发送你自己的饮品。"
+      }
+    },
+    {
       "version": "1.7.23",
       "date": "2026-11-16",
       "notes": {
