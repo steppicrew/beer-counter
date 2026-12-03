@@ -1,0 +1,33 @@
+@use '../styles/vars' as vars;
+
+// One receiving app: its name and state, its buttons beside them — or below
+// them where a long state line ("Warte auf deine Freigabe in …") needs the
+// width at 320px.
+.adx-app {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: vars.$space-sm vars.$space-md;
+  padding: vars.$space-sm 0;
+  border-top: 1px solid var(--border);
+
+  &__text {
+    flex: 1 1 10em;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__name {
+    font-size: vars.$font-md;
+    font-weight: vars.$weight-semibold;
+    overflow-wrap: anywhere;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: vars.$space-sm;
+  }
+}
