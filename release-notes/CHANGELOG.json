@@ -2,6 +2,36 @@
   "$comment": "Newest first. Each entry lists one short line per language. release-notes.mjs renders these into Play Console <lang> blocks, dropping the oldest entries when the 500-char limit is hit.",
   "releases": [
     {
+      "version": "1.7.25",
+      "date": "2026-12-12",
+      "notes": {
+        "en": "Send to other apps: “Send earlier drinks” also hands a connected app the drinks you counted before. Sending again never duplicates them.",
+        "de": "An andere Apps senden: „Frühere Getränke senden“ gibt einer verbundenen App auch die Getränke, die du vorher gezählt hast. Erneutes Senden doppelt nichts.",
+        "fr": "Envoyer à d’autres applis : « Envoyer les boissons passées » transmet aussi à une appli connectée les boissons comptées avant. Renvoyer ne crée pas de doublons.",
+        "es": "Enviar a otras apps: «Enviar bebidas anteriores» pasa también a una app conectada las bebidas que contaste antes. Reenviar nunca las duplica.",
+        "it": "Invia ad altre app: «Invia le bevande precedenti» passa a un’app collegata anche le bevande contate prima. Reinviarle non crea doppioni.",
+        "nl": "Naar andere apps sturen: ‘Eerdere drankjes sturen’ geeft een gekoppelde app ook de drankjes die je eerder telde. Opnieuw sturen maakt geen dubbele.",
+        "pl": "Wysyłaj do innych aplikacji: „Wyślij wcześniejsze napoje” przekazuje połączonej aplikacji także napoje policzone wcześniej. Ponowne wysłanie nie tworzy duplikatów.",
+        "pt": "Enviar para outras apps: «Enviar bebidas anteriores» passa também a uma app ligada as bebidas que contaste antes. Reenviar nunca as duplica.",
+        "cs": "Posílat do jiných aplikací: „Poslat dřívější nápoje“ předá připojené aplikaci i nápoje, které jsi počítal dřív. Opakované poslání nic nezdvojí.",
+        "sk": "Posielať do iných aplikácií: „Poslať skoršie nápoje“ odovzdá pripojenej aplikácii aj nápoje, ktoré ste počítali predtým. Opakované poslanie nič nezdvojí.",
+        "da": "Send til andre apps: “Send tidligere drikke” giver også en forbundet app de drikke, du talte før. At sende igen giver aldrig dubletter.",
+        "sv": "Skicka till andra appar: ”Skicka tidigare drycker” ger en ansluten app även dryckerna du räknat tidigare. Att skicka igen skapar aldrig dubbletter.",
+        "nb": "Send til andre apper: «Send tidligere drikker» gir også en tilkoblet app drikkene du telte før. Å sende på nytt gir aldri duplikater.",
+        "fi": "Lähetä muihin sovelluksiin: ”Lähetä aiemmat juomat” antaa yhdistetylle sovellukselle myös aiemmin lasketut juomat. Uudelleenlähetys ei tee kaksoiskappaleita.",
+        "hu": "Küldés más alkalmazásoknak: a „Korábbi italok küldése” a korábban számolt italokat is átadja egy összekapcsolt alkalmazásnak. Az újraküldés nem duplikál.",
+        "ro": "Trimite către alte aplicații: „Trimite băuturile anterioare” dă unei aplicații conectate și băuturile numărate înainte. Retrimiterea nu creează dubluri.",
+        "hr": "Šalji drugim aplikacijama: „Pošalji ranija pića” povezanoj aplikaciji predaje i pića koja ste prije brojali. Ponovno slanje ne stvara duplikate.",
+        "bg": "Изпращане към други приложения: „Изпрати предишните напитки“ предава на свързано приложение и напитките, преброени по-рано. Повторното изпращане не създава дубликати.",
+        "el": "Αποστολή σε άλλες εφαρμογές: το «Αποστολή προηγούμενων ποτών» δίνει σε μια συνδεδεμένη εφαρμογή και τα ποτά που μετρήσατε πριν. Η επανάληψη δεν δημιουργεί διπλότυπα.",
+        "uk": "Надсилати в інші застосунки: «Надіслати попередні напої» передає підключеному застосунку й напої, пораховані раніше. Повторне надсилання не створює дублікатів.",
+        "tr": "Diğer uygulamalara gönder: “Önceki içecekleri gönder”, bağlı bir uygulamaya daha önce saydığın içecekleri de verir. Yeniden göndermek asla kopya oluşturmaz.",
+        "ru": "Отправлять в другие приложения: «Отправить прежние напитки» передаёт подключённому приложению и напитки, посчитанные раньше. Повторная отправка не создаёт дублей.",
+        "ja": "他のアプリに送る：「以前の飲み物を送る」で、接続したアプリに以前数えた飲み物も渡せます。もう一度送っても重複しません。",
+        "zh": "发送到其他应用：“发送之前的饮品”会把之前记录的饮品也交给已连接的应用。重复发送不会产生重复记录。"
+      }
+    },
+    {
       "version": "1.7.24",
       "date": "2026-12-03",
       "notes": {
