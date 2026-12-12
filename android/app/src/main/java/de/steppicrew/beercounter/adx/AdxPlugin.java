@@ -144,6 +144,37 @@ public class AdxPlugin extends Plugin {
     }
 
     /**
+     * Queues the owner's earlier drinks for one receiver, on the user's
+     * request after a connect. Upserts go out marked as backfill, with their
+     * normal ids and revs, so a repeat is answered DUPLICATE. Only streams
+     * the receiver accepted are queued; resolves with how many were.
+     */
+    @PluginMethod
+    public void backfill(PluginCall call) {
+        String target = call.getString("target");
+        JSArray ops = call.getArray("ops");
+        if (target == null || ops == null) {
+            call.reject("target and ops are required");
+            return;
+        }
+        io.execute(() -> {
+            List<AdxOp> list = new ArrayList<>();
+            int queued;
+            try {
+                for (int i = 0; i < ops.length(); i++) list.add(toOp(ops.getJSONObject(i)));
+                queued = sender().enqueueBackfill(target, list);
+            } catch (Exception e) {
+                Log.w(TAG, "ADX backfill failed", e);
+                call.reject("backfill failed: " + e.getMessage());
+                return;
+            }
+            JSObject ret = new JSObject();
+            ret.put("queued", queued);
+            call.resolve(ret);
+        });
+    }
+
+    /**
      * Sends a stream's sub labels again after a rename, without a new
      * approval. Receivers that never accepted the stream are skipped.
      */

@@ -1,9 +1,10 @@
 import { registerPlugin } from '@capacitor/core';
 import { isNativeApp } from './platform';
-import { ME, type Beverage, type IconKey, type Tally } from './types';
+import { ME, type ArchivedDrink, type Beverage, type IconKey, type Round, type Tally } from './types';
 import { createTranslator, resolveLocale, type MessageKey } from '../i18n';
 import { useAppStore } from '../store/useAppStore';
-import { drinksOf } from './drinkEvents';
+import { drinksOf, eventsOf } from './drinkEvents';
+import { DEFAULT_BEVERAGES } from './defaults';
 
 /**
  * Sends the owner's drinks to other apps on the phone over ADX (App Data
@@ -67,6 +68,7 @@ interface AdxPlugin {
   targets(): Promise<{ targets: AdxTarget[] }>;
   connect(options: { target: string; appLabel: string; streams: AdxStream[] }): Promise<AdxTarget>;
   enqueue(options: { ops: AdxOp[] }): Promise<{ queued: number }>;
+  backfill(options: { target: string; ops: AdxOp[] }): Promise<{ queued: number }>;
   describe(options: { stream: AdxStream }): Promise<{ queued: number }>;
   disconnect(options: { target: string }): Promise<AdxTarget>;
   sendNow(options: { target: string }): Promise<AdxTarget>;
@@ -175,23 +177,106 @@ export function diffOps(prev: DrinkState, next: DrinkState): AdxOp[] {
 interface DescribeState {
   beverages: Beverage[];
   locale: string | null;
+  history: Round[];
+}
+
+/**
+ * The beverage an archived drink was counted as: its stored id, or for a
+ * round archived before ids were kept, the current drink with the same name
+ * and glass. Null when that drink has since been removed from the list.
+ */
+function beverageOf(drink: ArchivedDrink, beverages: Beverage[]): Beverage | null {
+  if (drink.beverageId !== undefined) return beverages.find((b) => b.id === drink.beverageId) ?? null;
+  return (
+    beverages.find(
+      (b) =>
+        b.icon === drink.icon &&
+        (drink.nameKey !== undefined ? b.nameKey === drink.nameKey : b.nameKey === undefined && b.name === drink.name),
+    ) ?? null
+  );
+}
+
+/**
+ * The key an archived drink is sent under: its beverage's, as live — for a
+ * removed built-in, the shipped id, which never changes. Only a removed
+ * drink of the user's own from before ids were archived gets one made from
+ * its name; its random id is gone. The receiver matches a backfilled drink
+ * to its live copy by this sub, so it must be the live one where possible.
+ */
+function archivedKey(drink: ArchivedDrink, beverages: Beverage[]): string {
+  if (drink.beverageId !== undefined) return drink.beverageId;
+  const beverage = beverageOf(drink, beverages) ?? beverageOf(drink, DEFAULT_BEVERAGES);
+  if (beverage) return beverage.id;
+  return drink.nameKey !== undefined ? `k:${drink.nameKey}` : `n:${(drink.name ?? '').trim().toLowerCase()}`;
 }
 
 /**
  * The proposed streams, each listing the drinks that map to it as subs,
- * labelled in the language the app shows them in.
+ * labelled in the language the app shows them in. Drinks only the history
+ * still knows are listed too, so earlier drinks arrive with a name.
  */
-function streamsFor({ beverages, locale }: DescribeState): AdxStream[] {
+function streamsFor({ beverages, locale, history }: DescribeState): AdxStream[] {
   const t = createTranslator(locale ?? resolveLocale(navigator.languages ?? [navigator.language]));
+  const labelOf = (d: { nameKey?: string; name?: string }) =>
+    (d.nameKey ? t(d.nameKey as MessageKey) : (d.name ?? '')).slice(0, 64);
   return STREAMS.map((stream) => {
     const subs = new Map<string, string>();
     for (const b of beverages) {
       if (STREAM_BY_ICON[b.icon] !== stream.key) continue;
-      const label = b.nameKey ? t(b.nameKey as MessageKey) : (b.name ?? '');
-      subs.set(subOf(b), label.slice(0, 64));
+      subs.set(subOf(b), labelOf(b));
+    }
+    for (const round of history) {
+      for (const d of round.drinks) {
+        if (d.person !== undefined || STREAM_BY_ICON[d.icon] !== stream.key) continue;
+        const key = archivedKey(d, beverages).slice(0, 64);
+        if (!subs.has(key)) subs.set(key, labelOf(d));
+      }
     }
     return { ...stream, subs: [...subs].map(([key, label]) => ({ key, label })) };
   });
+}
+
+interface BackfillState extends DescribeState {
+  tallies: Record<string, Record<string, Tally>>;
+}
+
+/**
+ * Every drink of the owner's, in the round and in the history, as upserts
+ * with the ids and revs they were (or would have been) sent with live, so a
+ * receiver that has one already answers DUPLICATE and keeps no second copy.
+ * Drinks archived before ids were kept get one derived from the drink and
+ * the time, the same every time, so repeating the backfill is harmless.
+ */
+export function backfillOps({ beverages, tallies, history }: BackfillState): AdxOp[] {
+  const ops: AdxOp[] = [];
+  for (const [id, tally] of Object.entries(tallies[ME] ?? {})) {
+    const beverage = beverages.find((b) => b.id === id);
+    if (!beverage) continue;
+    const stream = STREAM_BY_ICON[beverage.icon];
+    for (const { at, event } of drinksOf(id, tally)) {
+      ops.push({ op: 'upsert', stream, id: event.id, rev: event.rev, at, sub: subOf(beverage) });
+    }
+  }
+  for (const round of history) {
+    for (const d of round.drinks) {
+      if (d.person !== undefined) continue;
+      const key = archivedKey(d, beverages);
+      const events =
+        d.events?.length === d.times.length ? d.events : eventsOf(key, { times: d.times });
+      d.times.forEach((at, i) => {
+        const event = events[i]!;
+        ops.push({
+          op: 'upsert',
+          stream: STREAM_BY_ICON[d.icon],
+          id: event.id.slice(0, 128),
+          rev: event.rev,
+          at,
+          sub: key.slice(0, 64),
+        });
+      });
+    }
+  }
+  return ops;
 }
 
 /**
@@ -216,7 +301,7 @@ export function startAdx(): void {
     if (ops.length > 0) {
       Adx.enqueue({ ops }).catch((e: unknown) => console.warn('ADX enqueue failed', e));
     }
-    if (next.beverages === prev.beverages && next.locale === prev.locale) return;
+    if (next.beverages === prev.beverages && next.locale === prev.locale && next.history === prev.history) return;
     describeChanged(prev, next);
   });
 }
@@ -233,6 +318,25 @@ export function adxTargets(): Promise<AdxTarget[]> {
 export function adxConnect(target: string): Promise<AdxTarget> {
   const streams = streamsFor(useAppStore.getState());
   return Adx.connect({ target, appLabel: "Steppi's Beer Counter", streams });
+}
+
+/** The spec's batch size for a backfill. */
+const BACKFILL_BATCH = 500;
+
+/**
+ * Sends the owner's earlier drinks to one connected app, on the user's
+ * request. Resolves with how many were queued: only those in streams the app
+ * accepted. The drinks' names go first, for drinks no longer in the list.
+ */
+export async function adxBackfill(target: string): Promise<number> {
+  const state = useAppStore.getState();
+  for (const stream of streamsFor(state)) await Adx.describe({ stream });
+  const ops = backfillOps(state);
+  let queued = 0;
+  for (let i = 0; i < ops.length; i += BACKFILL_BATCH) {
+    queued += (await Adx.backfill({ target, ops: ops.slice(i, i + BACKFILL_BATCH) })).queued;
+  }
+  return queued;
 }
 
 export function adxDisconnect(target: string): Promise<AdxTarget> {

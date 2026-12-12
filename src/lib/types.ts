@@ -98,6 +98,13 @@ export interface ArchivedDrink {
   priceCents?: number;
   times: number[];
   /**
+   * The drink's id in the list, and each counted drink's lasting id in step
+   * with `times`: a receiver that was sent them live can be sent them again
+   * without a duplicate. Absent in rounds archived before 1.7.25.
+   */
+  beverageId?: string;
+  events?: DrinkEvent[];
+  /**
    * Who drank it. Absent means the phone's owner: that is every drink from
    * before the table existed, so old history needs no migration.
    */

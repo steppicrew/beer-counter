@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useI18n } from '../i18n';
 import type { MessageKey } from '../i18n';
 import {
+  adxBackfill,
   adxConnect,
   adxDisconnect,
   adxReceivers,
@@ -84,6 +85,8 @@ function AdxList() {
   const [rows, setRows] = useState<Row[] | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
+  /** How many earlier drinks were queued for which app, after a backfill. */
+  const [backfilled, setBackfilled] = useState<{ packageName: string; count: number } | null>(null);
   const [suggested, setSuggested] = useState<typeof KNOWN_RECEIVERS>([]);
 
   const refresh = () =>
@@ -103,9 +106,10 @@ function AdxList() {
     refresh().catch(() => setRows([]));
   }, []);
 
-  const run = (packageName: string, action: (target: string) => Promise<AdxTarget>) => {
+  const run = (packageName: string, action: (target: string) => Promise<unknown>) => {
     setBusy(packageName);
     setFailed(false);
+    setBackfilled(null);
     action(packageName)
       .catch(() => setFailed(true))
       .then(refresh)
@@ -134,8 +138,31 @@ function AdxList() {
                   {t(status, { app: row.label })}
                 </span>
               )}
+              {backfilled?.packageName === row.packageName && (
+                <span className="field__hint" role="status">
+                  {backfilled.count > 0
+                    ? t('adx.backfilled', { count: backfilled.count })
+                    : t('adx.backfillNone')}
+                </span>
+              )}
             </div>
             <div className="adx-app__actions">
+              {/* Earlier drinks, only on request (ADX's backfill rule). */}
+              {(state === 'CONNECTED' || state === 'NEEDS_RECONNECT') &&
+                row.target?.acceptedStreams.length !== 0 && (
+                  <button
+                    type="button"
+                    className="btn btn--ghost"
+                    disabled={busy !== null}
+                    onClick={() =>
+                      run(row.packageName, (target) =>
+                        adxBackfill(target).then((count) => setBackfilled({ packageName: target, count })),
+                      )
+                    }
+                  >
+                    {t('adx.backfill')}
+                  </button>
+                )}
               {RETRYABLE.has(state) && (
                 <button
                   type="button"

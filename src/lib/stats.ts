@@ -1,5 +1,6 @@
 import type { ArchivedDrink, Beverage, IconKey, Person, Round, Tally } from './types';
 import { ICON_KEYS, ME } from './types';
+import { eventsOf } from './drinkEvents';
 
 /** One drink name within a type, e.g. "Radler" under the large-beer glass. */
 export interface StatsName {
@@ -67,14 +68,17 @@ export function archiveRound(
   for (const person of people) {
     const own = tallies[person.id] ?? {};
     for (const b of beverages) {
-      const times = own[b.id]?.times ?? [];
-      if (times.length === 0) continue;
+      const tally = own[b.id];
+      const times = tally?.times ?? [];
+      if (!tally || times.length === 0) continue;
       drinks.push({
+        beverageId: b.id,
         ...(b.nameKey === undefined ? {} : { nameKey: b.nameKey }),
         ...(b.name === undefined ? {} : { name: b.name }),
         icon: b.icon,
         ...(b.priceCents === undefined ? {} : { priceCents: b.priceCents }),
         times,
+        events: eventsOf(b.id, tally),
         ...(person.id === ME ? {} : { person: person.id, personName: person.name ?? '' }),
       });
     }
