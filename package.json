@@ -1,7 +1,7 @@
 {
   "name": "beer-counter",
-  "version": "1.7.24",
-  "androidVersionCode": 50,
+  "version": "1.7.25",
+  "androidVersionCode": 51,
   "private": true,
   "type": "module",
   "packageManager": "yarn@4.18.0",
