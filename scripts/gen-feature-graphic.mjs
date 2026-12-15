@@ -139,7 +139,7 @@ const argLang = process.argv.indexOf('--lang');
 // `--scene <name>` picks the props from feature-props.mjs; `--out <dir>`
 // writes drafts as <dir>/<lang>.png instead of over the Play assets.
 const argScene = process.argv.indexOf('--scene');
-const scene = argScene !== -1 ? process.argv[argScene + 1] : 'none';
+const scene = argScene !== -1 ? process.argv[argScene + 1] : 'aftermath';
 if (!(scene in SCENES)) throw new Error(`unknown scene ${scene}: ${Object.keys(SCENES).join(', ')}`);
 const argOut = process.argv.indexOf('--out');
 const draftDir = argOut !== -1 ? resolve(process.argv[argOut + 1]) : null;
