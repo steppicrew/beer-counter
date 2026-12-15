@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const { LOCALES } = await import(resolve(root, 'scripts/locales.mjs'));
+const { SCENES } = await import(resolve(root, 'scripts/feature-props.mjs'));
 
 const { listings } = JSON.parse(
   readFileSync(resolve(root, 'store-listing/LISTINGS.json'), 'utf8'),
@@ -135,6 +136,14 @@ function wrap(text, fontSize, fonts = fontsFor('en')) {
 
 // `--lang de,fr` renders a subset; the rest stay as they are on disk.
 const argLang = process.argv.indexOf('--lang');
+// `--scene <name>` picks the props from feature-props.mjs; `--out <dir>`
+// writes drafts as <dir>/<lang>.png instead of over the Play assets.
+const argScene = process.argv.indexOf('--scene');
+const scene = argScene !== -1 ? process.argv[argScene + 1] : 'none';
+if (!(scene in SCENES)) throw new Error(`unknown scene ${scene}: ${Object.keys(SCENES).join(', ')}`);
+const argOut = process.argv.indexOf('--out');
+const draftDir = argOut !== -1 ? resolve(process.argv[argOut + 1]) : null;
+
 const only =
   argLang !== -1 ? new Set(process.argv[argLang + 1].split(',').map((s) => s.trim())) : null;
 
@@ -143,7 +152,7 @@ for (const locale of LOCALES) {
   const entry = listings[locale.code];
   if (!entry) continue;
 
-  const outDir = resolve(root, 'assets/play', locale.playStore);
+  const outDir = draftDir ?? resolve(root, 'assets/play', locale.playStore);
   mkdirSync(outDir, { recursive: true });
 
   // CJK has no spaces to wrap on, so those taglines only shrink.
@@ -206,6 +215,7 @@ for (const locale of LOCALES) {
     ${glyph.replace(/<svg[^>]*>/, '').replace(/<\/svg>/, '').replace(/<defs>[\s\S]*?<\/defs>/, '')}
   </g>
 
+  ${SCENES[scene]}
 </svg>`;
 
   const tmp = resolve(outDir, '_feature.svg');
@@ -225,7 +235,7 @@ for (const locale of LOCALES) {
     );
   });
 
-  const out = resolve(outDir, 'feature-graphic.png');
+  const out = resolve(outDir, draftDir ? `${scene}-${locale.code}.png` : 'feature-graphic.png');
 
   // Two passes: the SVG background is rasterised at high density first, then
   // the text is drawn onto the finished 1024x500 canvas. Annotating in the
